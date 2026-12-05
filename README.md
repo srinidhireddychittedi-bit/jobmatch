@@ -6,7 +6,7 @@ personalised recommendations with explanations, and offers a career-assistant
 agent that uses tools and remembers your preferences. Every quality claim is
 backed by an evaluation run saved in `evals/results/`.
 
-> Status: **Phase 3 (semantic search)**. Features from Phase 4 on are planned, not built yet.
+> Status: **Phase 4 (recommendations)**. Features from Phase 5 on are planned, not built yet.
 
 ## Skills shown
 
@@ -20,7 +20,8 @@ How each part of the project maps to the target job description.
 | LLM structured outputs | Strict JSON-schema extraction validated with Pydantic, one retry, cached by input hash, prompt-injection guard | 2 | done |
 | Semantic search, embeddings | `POST /search`: hybrid full-text + pgvector retrieval fused with Reciprocal Rank Fusion, filters inside the SQL, optional cross-encoder rerank ([docs/search.md](docs/search.md)) | 3 | done |
 | LLM structured outputs | Query understanding: typed query → search text + filters, with a rule-based fallback | 3 | done |
-| Retrieval, ranking, personalisation | Recommender: candidate generation, transparent scoring, learning from interactions | 4 | planned |
+| Retrieval, ranking, personalisation | Recommender: 3 candidate generators (profile vector, skill-overlap SQL, saved-jobs centroid), transparent weighted scoring, per-user weight learning from saves/dismisses, per-company diversity cap, data-computed skill gaps ([docs/recommendations.md](docs/recommendations.md)) | 4 | done |
+| LLM structured outputs | Resume (PDF/DOCX) → validated `CandidateProfile`, reviewed by the user before saving; LLM-phrased explanations checked against the facts | 4 | done |
 | LLM agents with tools and memory | Career-assistant agent with tool calling, long-term memory, injection guard | 5 | planned |
 | APIs, end-to-end product | REST API with auth, streaming chat, UI | 6 | planned |
 | Evaluating and improving LLM output quality | Eval suites for search, recs, extraction and the agent | 7 | planned |
@@ -44,7 +45,7 @@ extraction backfill at `2ed10d4`):
 | LLM cost of the first sync | $0.0405 for 64 extractions | first sync |
 | Output tokens per extraction | ~646 per attempt → 239 after setting `reasoning_effort=low` | after backfill |
 
-Search relevance (recall@10, MRR, NDCG@10 per mode), agent and latency results: not measured yet.
+Search relevance (recall@10, MRR, NDCG@10 per mode), recommendation quality (NDCG@10, baseline vs personalised), agent and latency results: not measured yet.
 
 ## Run locally
 
@@ -62,6 +63,9 @@ curl localhost:8000/health       # liveness
 curl localhost:8000/ready        # readiness (checks the database)
 curl -s localhost:8000/search -H 'content-type: application/json' \
   -d '{"query": "remote python backend jobs in Europe paying over 60k", "limit": 5}'
+# Profile and recommendations: see docs/recommendations.md for the full flow
+curl -s -X POST localhost:8000/users -H 'content-type: application/json' -d '{"email":"me@example.com"}'
+curl -s -X POST localhost:8000/users/1/resume -F 'file=@cv.pdf'   # returns a draft to review
 ```
 
 API docs (OpenAPI) at http://localhost:8000/docs.
@@ -87,6 +91,7 @@ src/jobmatch/
   db/        models, sessions, migrations, SQL     (Phase 1)
   ingest/    source connectors, sync, extraction    (Phase 2)
   search/    hybrid retrieval                       (Phase 3)
+  profile/   resume text, CandidateProfile parsing  (Phase 4)
   ranking/   recommendations and personalisation    (Phase 4)
   agent/     career-assistant agent                 (Phase 5)
   llm/       LLM and embedding interfaces
