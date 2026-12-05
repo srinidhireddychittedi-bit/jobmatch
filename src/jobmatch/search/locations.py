@@ -89,18 +89,32 @@ def expand_location(term: str) -> list[str]:
     return [key]
 
 
-def location_regex(terms: list[str]) -> str:
-    """A Postgres regex matching any expanded term as a whole word.
-
-    Used with the case-insensitive `~*` operator. `\\m` and `\\M` are Postgres'
-    start-of-word and end-of-word anchors:
-    https://www.postgresql.org/docs/current/functions-matching.html#POSIX-CONSTRAINT-ESCAPES-TABLE
-    `re.escape` escapes punctuation with backslashes, which Postgres regexes
-    read the same way.
-    """
+def _alternatives(terms: list[str]) -> str:
+    """Every expanded word as one regex alternation, longest first ("new york" before "york")."""
     words: list[str] = []
     for term in terms:
         words += expand_location(term)
     words += ANYWHERE_WORDS
-    unique = sorted(set(words), key=len, reverse=True)  # longest first: "new york" before "york"
-    return r"\m(" + "|".join(re.escape(word) for word in unique) + r")\M"
+    unique = sorted(set(words), key=len, reverse=True)
+    # re.escape escapes punctuation with backslashes, which Postgres regexes read the same way.
+    return "(" + "|".join(re.escape(word) for word in unique) + ")"
+
+
+def location_regex(terms: list[str]) -> str:
+    """A Postgres regex matching any expanded term as a whole word (used with `~*`).
+
+    `\\m` and `\\M` are Postgres' start-of-word and end-of-word anchors:
+    https://www.postgresql.org/docs/current/functions-matching.html#POSIX-CONSTRAINT-ESCAPES-TABLE
+    """
+    return r"\m" + _alternatives(terms) + r"\M"
+
+
+def location_matches(location: str | None, terms: list[str]) -> bool:
+    """The same test in Python, for scoring jobs already loaded (ranking/features.py).
+
+    `(?<!\\w)` / `(?!\\w)` play the role of Postgres' `\\m` / `\\M`.
+    """
+    if not location or not terms:
+        return False
+    pattern = r"(?<!\w)" + _alternatives(terms) + r"(?!\w)"
+    return re.search(pattern, location, re.IGNORECASE) is not None
