@@ -1,0 +1,37 @@
+# Local development stack.
+#   docker compose up -d db        -> just the database (run the API with uv)
+#   docker compose up --build      -> database + API in containers
+services:
+  db:
+    # Postgres 17 with the pgvector extension preinstalled.
+    # pg17 matches what Neon and Supabase offer for production.
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-jobmatch}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jobmatch}
+      POSTGRES_DB: ${POSTGRES_DB:-jobmatch}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # $$ escapes $ for compose, so the variables are expanded inside the container.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    environment:
+      JOBMATCH_ENVIRONMENT: local
+      # Inside the compose network the database host is "db", not localhost.
+      JOBMATCH_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-jobmatch}:${POSTGRES_PASSWORD:-jobmatch}@db:5432/${POSTGRES_DB:-jobmatch}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
