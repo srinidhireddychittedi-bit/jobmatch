@@ -28,8 +28,22 @@ How each part of the project maps to the target job description.
 
 ## Results
 
-Not measured yet. All numbers will come from runs saved in `evals/results/`
-with their commit hash and date.
+Every number here comes from a run saved in `evals/results/` with its commit
+hash and date.
+
+**Ingestion** (first real sync, 2026-12-05, commit `032138c`, plus an
+extraction backfill at `2ed10d4`):
+
+| Metric | Value | Source |
+|---|---|---|
+| Jobs fetched from 3 public APIs | 1,215 | [first sync](evals/results/ingestion_20261205_162537_032138c.md) |
+| Active jobs indexed and embedded | 1,206 | [after backfill](evals/results/ingestion_20261205_163028_2ed10d4.md) |
+| Cross-source duplicates found | 1 | first sync |
+| Jobs with LLM extraction | 74 (limited by the LLM's daily token quota; the rest are queued) | after backfill |
+| LLM cost of the first sync | $0.0404 for 64 extractions | first sync |
+| Output tokens per extraction | ~646 per attempt → 239 after setting `reasoning_effort=low` | after backfill |
+
+Search quality, agent and latency results: not measured yet.
 
 ## Run locally
 

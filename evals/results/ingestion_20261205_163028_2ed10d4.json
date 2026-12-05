@@ -1,0 +1,21 @@
+{
+  "suite": "ingestion",
+  "generated_at": "2026-12-05T16:30:28+00:00",
+  "commit": "2ed10d4",
+  "since": "2026-12-05T16:26:53+00:00",
+  "command": "python -m jobmatch.ingest extract --max-per-source 20",
+  "notes": "Extraction backfill only (no fetch, so no ingest_runs rows; the runs table above is empty by design). Totals from the command's final log line: extracted 10, cache_hits 0, failed 33, input_tokens 17409, output_tokens 2393, cost_usd 0.00382101, exit code 1. All 33 failures were HTTP 429 from Groq on the account's daily token limit on the on_demand service tier (tokens per day, limit 200000), used up by the first sync plus this backfill; those jobs stay queued (extraction_hash <> content_hash). With reasoning_effort=low, output tokens per successful extraction averaged 239 (2393/10), versus about 646 per attempt in the first run (61377 output tokens over 64 successful and 31 failed extractions, failures included because they also used tokens). Index stats above were read from the database after the backfill.",
+  "runs": [],
+  "index": {
+    "active_jobs": 1206,
+    "active_unique_jobs": 1205,
+    "duplicates_marked": 1,
+    "companies": 516,
+    "jobs_extracted": 74,
+    "jobs_with_embedding": 1206,
+    "jobs_with_any_skill": 75,
+    "jobs_with_salary": 140,
+    "jobs_with_seniority": 791,
+    "jobs_with_remote_type": 401
+  }
+}
