@@ -10,7 +10,7 @@ depends on a file that might be left lying around.
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -32,6 +32,27 @@ class Settings(BaseSettings):
     database_url: str = Field(
         default="postgresql+psycopg://jobmatch:jobmatch@localhost:5432/jobmatch",
     )
+
+    # --- LLM -------------------------------------------------------------------
+    # "none" runs everything that doesn't strictly need an LLM (ingestion still
+    # works; LLM extraction is skipped). See jobmatch/llm/factory.py.
+    llm_provider: Literal["groq", "ollama", "none"] = "groq"
+    # SecretStr: printed as '**********' in logs and reprs, so it can't leak by accident.
+    groq_api_key: SecretStr | None = None
+    # Groq model IDs: https://console.groq.com/docs/models
+    # gpt-oss-20b supports strict JSON-schema structured outputs and is the
+    # cheapest model that does, which suits high-volume extraction.
+    extraction_model: str = "openai/gpt-oss-20b"
+    ollama_base_url: str = "http://localhost:11434"
+    ollama_model: str = "llama3.1"
+    llm_timeout_seconds: float = 60.0
+
+    # --- Embeddings ------------------------------------------------------------
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+
+    # --- Ingestion -------------------------------------------------------------
+    # Jobs without an explicit expiry are expired this many days after posting.
+    job_max_age_days: int = 60
 
 
 @lru_cache
