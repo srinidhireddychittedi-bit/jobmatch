@@ -12,6 +12,29 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
+
+    # A real Postgres + pgvector for the database tests (same image as docker-compose).
+    # https://docs.github.com/en/actions/use-cases-and-examples/using-containerized-services/creating-postgresql-service-containers
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: jobmatch
+          POSTGRES_PASSWORD: jobmatch
+          POSTGRES_DB: jobmatch
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U jobmatch"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    env:
+      # conftest.py creates and migrates this database. Without it, CI fails
+      # rather than silently skipping the database tests.
+      JOBMATCH_TEST_DATABASE_URL: postgresql+psycopg://jobmatch:jobmatch@localhost:5432/jobmatch_test
+
     steps:
       - uses: actions/checkout@v7
 
