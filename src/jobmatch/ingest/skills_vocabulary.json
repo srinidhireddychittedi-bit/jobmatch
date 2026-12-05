@@ -1,0 +1,641 @@
+[
+ {
+  "name": "python",
+  "aliases": [
+   "py",
+   "python3"
+  ]
+ },
+ {
+  "name": "java",
+  "aliases": []
+ },
+ {
+  "name": "javascript",
+  "aliases": [
+   "js",
+   "ecmascript"
+  ]
+ },
+ {
+  "name": "typescript",
+  "aliases": [
+   "ts"
+  ]
+ },
+ {
+  "name": "go",
+  "aliases": [
+   "golang"
+  ]
+ },
+ {
+  "name": "rust",
+  "aliases": []
+ },
+ {
+  "name": "c",
+  "aliases": []
+ },
+ {
+  "name": "c++",
+  "aliases": [
+   "cpp"
+  ]
+ },
+ {
+  "name": "c#",
+  "aliases": [
+   "csharp",
+   "c sharp"
+  ]
+ },
+ {
+  "name": "ruby",
+  "aliases": []
+ },
+ {
+  "name": "php",
+  "aliases": []
+ },
+ {
+  "name": "kotlin",
+  "aliases": []
+ },
+ {
+  "name": "swift",
+  "aliases": []
+ },
+ {
+  "name": "scala",
+  "aliases": []
+ },
+ {
+  "name": "r",
+  "aliases": []
+ },
+ {
+  "name": "elixir",
+  "aliases": []
+ },
+ {
+  "name": "dart",
+  "aliases": []
+ },
+ {
+  "name": "bash",
+  "aliases": [
+   "shell",
+   "shell scripting"
+  ]
+ },
+ {
+  "name": "sql",
+  "aliases": []
+ },
+ {
+  "name": "postgresql",
+  "aliases": [
+   "postgres",
+   "psql",
+   "postgre sql"
+  ]
+ },
+ {
+  "name": "mysql",
+  "aliases": []
+ },
+ {
+  "name": "sqlite",
+  "aliases": []
+ },
+ {
+  "name": "mongodb",
+  "aliases": [
+   "mongo"
+  ]
+ },
+ {
+  "name": "redis",
+  "aliases": []
+ },
+ {
+  "name": "elasticsearch",
+  "aliases": [
+   "elastic search",
+   "opensearch"
+  ]
+ },
+ {
+  "name": "cassandra",
+  "aliases": []
+ },
+ {
+  "name": "dynamodb",
+  "aliases": []
+ },
+ {
+  "name": "snowflake",
+  "aliases": []
+ },
+ {
+  "name": "bigquery",
+  "aliases": [
+   "google bigquery"
+  ]
+ },
+ {
+  "name": "redshift",
+  "aliases": [
+   "amazon redshift"
+  ]
+ },
+ {
+  "name": "clickhouse",
+  "aliases": []
+ },
+ {
+  "name": "pgvector",
+  "aliases": []
+ },
+ {
+  "name": "django",
+  "aliases": []
+ },
+ {
+  "name": "flask",
+  "aliases": []
+ },
+ {
+  "name": "fastapi",
+  "aliases": []
+ },
+ {
+  "name": "spring",
+  "aliases": [
+   "spring boot",
+   "springboot"
+  ]
+ },
+ {
+  "name": "rails",
+  "aliases": [
+   "ruby on rails",
+   "ror"
+  ]
+ },
+ {
+  "name": "laravel",
+  "aliases": []
+ },
+ {
+  "name": "express",
+  "aliases": [
+   "express.js",
+   "expressjs"
+  ]
+ },
+ {
+  "name": "node.js",
+  "aliases": [
+   "nodejs",
+   "node"
+  ]
+ },
+ {
+  "name": ".net",
+  "aliases": [
+   "dotnet",
+   "asp.net",
+   ".net core"
+  ]
+ },
+ {
+  "name": "react",
+  "aliases": [
+   "react.js",
+   "reactjs"
+  ]
+ },
+ {
+  "name": "next.js",
+  "aliases": [
+   "nextjs"
+  ]
+ },
+ {
+  "name": "vue",
+  "aliases": [
+   "vue.js",
+   "vuejs"
+  ]
+ },
+ {
+  "name": "angular",
+  "aliases": [
+   "angularjs"
+  ]
+ },
+ {
+  "name": "svelte",
+  "aliases": []
+ },
+ {
+  "name": "html",
+  "aliases": [
+   "html5"
+  ]
+ },
+ {
+  "name": "css",
+  "aliases": [
+   "css3"
+  ]
+ },
+ {
+  "name": "tailwind",
+  "aliases": [
+   "tailwind css",
+   "tailwindcss"
+  ]
+ },
+ {
+  "name": "graphql",
+  "aliases": []
+ },
+ {
+  "name": "rest api",
+  "aliases": [
+   "rest",
+   "restful",
+   "rest apis",
+   "restful apis"
+  ]
+ },
+ {
+  "name": "grpc",
+  "aliases": []
+ },
+ {
+  "name": "react native",
+  "aliases": []
+ },
+ {
+  "name": "flutter",
+  "aliases": []
+ },
+ {
+  "name": "ios",
+  "aliases": []
+ },
+ {
+  "name": "android",
+  "aliases": []
+ },
+ {
+  "name": "aws",
+  "aliases": [
+   "amazon web services"
+  ]
+ },
+ {
+  "name": "gcp",
+  "aliases": [
+   "google cloud",
+   "google cloud platform"
+  ]
+ },
+ {
+  "name": "azure",
+  "aliases": [
+   "microsoft azure"
+  ]
+ },
+ {
+  "name": "docker",
+  "aliases": []
+ },
+ {
+  "name": "kubernetes",
+  "aliases": [
+   "k8s"
+  ]
+ },
+ {
+  "name": "terraform",
+  "aliases": []
+ },
+ {
+  "name": "ansible",
+  "aliases": []
+ },
+ {
+  "name": "helm",
+  "aliases": []
+ },
+ {
+  "name": "linux",
+  "aliases": []
+ },
+ {
+  "name": "ci/cd",
+  "aliases": [
+   "cicd",
+   "ci cd",
+   "continuous integration"
+  ]
+ },
+ {
+  "name": "github actions",
+  "aliases": []
+ },
+ {
+  "name": "jenkins",
+  "aliases": []
+ },
+ {
+  "name": "gitlab ci",
+  "aliases": []
+ },
+ {
+  "name": "git",
+  "aliases": []
+ },
+ {
+  "name": "kafka",
+  "aliases": [
+   "apache kafka"
+  ]
+ },
+ {
+  "name": "rabbitmq",
+  "aliases": []
+ },
+ {
+  "name": "spark",
+  "aliases": [
+   "apache spark",
+   "pyspark"
+  ]
+ },
+ {
+  "name": "airflow",
+  "aliases": [
+   "apache airflow"
+  ]
+ },
+ {
+  "name": "dbt",
+  "aliases": []
+ },
+ {
+  "name": "hadoop",
+  "aliases": []
+ },
+ {
+  "name": "flink",
+  "aliases": [
+   "apache flink"
+  ]
+ },
+ {
+  "name": "etl",
+  "aliases": [
+   "elt"
+  ]
+ },
+ {
+  "name": "data modeling",
+  "aliases": [
+   "data modelling"
+  ]
+ },
+ {
+  "name": "pandas",
+  "aliases": []
+ },
+ {
+  "name": "numpy",
+  "aliases": []
+ },
+ {
+  "name": "scikit-learn",
+  "aliases": [
+   "sklearn",
+   "scikit learn"
+  ]
+ },
+ {
+  "name": "pytorch",
+  "aliases": [
+   "torch"
+  ]
+ },
+ {
+  "name": "tensorflow",
+  "aliases": []
+ },
+ {
+  "name": "keras",
+  "aliases": []
+ },
+ {
+  "name": "machine learning",
+  "aliases": [
+   "ml"
+  ]
+ },
+ {
+  "name": "deep learning",
+  "aliases": []
+ },
+ {
+  "name": "nlp",
+  "aliases": [
+   "natural language processing"
+  ]
+ },
+ {
+  "name": "computer vision",
+  "aliases": [
+   "cv"
+  ]
+ },
+ {
+  "name": "llm",
+  "aliases": [
+   "llms",
+   "large language models"
+  ]
+ },
+ {
+  "name": "langchain",
+  "aliases": []
+ },
+ {
+  "name": "rag",
+  "aliases": [
+   "retrieval augmented generation"
+  ]
+ },
+ {
+  "name": "mlops",
+  "aliases": []
+ },
+ {
+  "name": "statistics",
+  "aliases": []
+ },
+ {
+  "name": "data analysis",
+  "aliases": [
+   "data analytics"
+  ]
+ },
+ {
+  "name": "tableau",
+  "aliases": []
+ },
+ {
+  "name": "power bi",
+  "aliases": [
+   "powerbi"
+  ]
+ },
+ {
+  "name": "excel",
+  "aliases": [
+   "microsoft excel"
+  ]
+ },
+ {
+  "name": "looker",
+  "aliases": []
+ },
+ {
+  "name": "microservices",
+  "aliases": []
+ },
+ {
+  "name": "distributed systems",
+  "aliases": []
+ },
+ {
+  "name": "system design",
+  "aliases": []
+ },
+ {
+  "name": "prometheus",
+  "aliases": []
+ },
+ {
+  "name": "grafana",
+  "aliases": []
+ },
+ {
+  "name": "datadog",
+  "aliases": []
+ },
+ {
+  "name": "observability",
+  "aliases": []
+ },
+ {
+  "name": "security",
+  "aliases": [
+   "cybersecurity",
+   "information security"
+  ]
+ },
+ {
+  "name": "oauth",
+  "aliases": [
+   "oauth2"
+  ]
+ },
+ {
+  "name": "testing",
+  "aliases": [
+   "unit testing",
+   "automated testing"
+  ]
+ },
+ {
+  "name": "pytest",
+  "aliases": []
+ },
+ {
+  "name": "jest",
+  "aliases": []
+ },
+ {
+  "name": "cypress",
+  "aliases": []
+ },
+ {
+  "name": "selenium",
+  "aliases": []
+ },
+ {
+  "name": "agile",
+  "aliases": [
+   "scrum",
+   "kanban"
+  ]
+ },
+ {
+  "name": "jira",
+  "aliases": []
+ },
+ {
+  "name": "figma",
+  "aliases": []
+ },
+ {
+  "name": "ux design",
+  "aliases": [
+   "ux",
+   "user experience"
+  ]
+ },
+ {
+  "name": "ui design",
+  "aliases": [
+   "ui"
+  ]
+ },
+ {
+  "name": "product management",
+  "aliases": []
+ },
+ {
+  "name": "project management",
+  "aliases": []
+ },
+ {
+  "name": "seo",
+  "aliases": []
+ },
+ {
+  "name": "salesforce",
+  "aliases": []
+ },
+ {
+  "name": "hubspot",
+  "aliases": []
+ },
+ {
+  "name": "copywriting",
+  "aliases": []
+ },
+ {
+  "name": "technical writing",
+  "aliases": []
+ },
+ {
+  "name": "customer support",
+  "aliases": [
+   "customer service"
+  ]
+ }
+]

@@ -11,6 +11,7 @@ from typing import Any
 from sqlalchemy.orm import Session
 
 from jobmatch.db.models import Company, Job, Skill, Source, User
+from jobmatch.ingest.connectors.base import RawJob
 
 # A fixed "now" makes time-based queries deterministic.
 NOW = datetime(2026, 12, 1, 12, 0, tzinfo=UTC)
@@ -69,3 +70,16 @@ def make_user(db: Session, email: str | None = None) -> User:
     db.add(user)
     db.flush()
     return user
+
+
+def make_raw(**overrides: object) -> RawJob:
+    values: dict[str, object] = {
+        "external_id": str(_next()),
+        "title": "Backend Engineer",
+        "company_name": "Acme",
+        "description_html": "<p>Python and SQL.</p>",
+        "url": "https://jobs.example/1",
+        "posted_at": NOW,
+    }
+    values.update(overrides)
+    return RawJob(**values)  # type: ignore[arg-type]
