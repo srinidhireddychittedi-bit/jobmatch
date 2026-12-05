@@ -422,6 +422,24 @@ def extract_pending(
         session.commit()  # checkpoint: finished (and paid-for) work survives a crash
 
 
+def backfill_extractions(session: Session, llm: LLMClient, max_per_source: int) -> IngestRun:
+    """Run queued LLM extractions for every source, without fetching anything.
+
+    For catching up after rate limits, or after bumping PROMPT_VERSION. The
+    returned IngestRun is only a holder for the counters: it is never added
+    to the session, because no source was synced.
+    """
+    totals = IngestRun(
+        extracted=0, extraction_cache_hits=0, failed=0, input_tokens=0, output_tokens=0,
+        cost_usd=Decimal(0),
+    )  # fmt: skip
+    matcher = SkillMatcher(session)
+    options = SyncOptions(max_extractions_per_source=max_per_source)
+    for source in session.scalars(select(Source).order_by(Source.id)):
+        extract_pending(session, source, llm, matcher, totals, options)
+    return totals
+
+
 def embed_pending(
     session: Session, source: Source, embedder: Embedder, run: IngestRun, now: datetime
 ) -> list[int]:
