@@ -14,6 +14,8 @@ from sqlalchemy.orm import Session
 
 from jobmatch.config import get_settings
 from jobmatch.db.session import get_session
+from jobmatch.llm.base import LLMClient
+from jobmatch.llm.embeddings import Embedder
 from jobmatch.llm.factory import make_embedder, make_llm, make_reranker
 from jobmatch.search.service import SearchServices
 
@@ -37,3 +39,18 @@ def get_search_services() -> SearchServices:
 
 
 SearchServicesDep = Annotated[SearchServices, Depends(get_search_services)]
+
+
+@lru_cache
+def get_llm() -> LLMClient | None:
+    """The general-purpose LLM (resume parsing, explanation summaries). None if not configured."""
+    return make_llm(get_settings())
+
+
+def get_embedder(services: SearchServicesDep) -> Embedder:
+    """The same embedder instance search uses, so the model is loaded once per process."""
+    return services.embedder
+
+
+LLMDep = Annotated[LLMClient | None, Depends(get_llm)]
+EmbedderDep = Annotated[Embedder, Depends(get_embedder)]
