@@ -1,0 +1,75 @@
+# jobmatch
+
+An AI job-matching platform. It keeps a constantly refreshed index of real job
+postings from public APIs, finds jobs with hybrid semantic search, ranks
+personalised recommendations with explanations, and offers a career-assistant
+agent that uses tools and remembers your preferences. Every quality claim is
+backed by an evaluation run saved in `evals/results/`.
+
+> Status: **Phase 0 (skeleton)**. Most features below are planned, not built yet.
+
+## Skills shown
+
+How each part of the project maps to the target job description.
+
+| Job description asks for | Where it shows up | Phase | Status |
+|---|---|---|---|
+| Python backends, shipping to production | FastAPI service, settings, JSON logs with request IDs, CI | 0 | done |
+| Designing tables and queries for a real system | Normalised Postgres schema, indexes, hand-written SQL in `docs/queries.md` | 1 | planned |
+| Large, constantly changing jobs index | Idempotent sync from public job APIs, change detection, expiry, dedup | 2 | planned |
+| LLM structured outputs | Pydantic-validated extraction of skills, seniority, salary from job text | 2 | planned |
+| Semantic search, embeddings | Hybrid full-text + pgvector retrieval with Reciprocal Rank Fusion, reranking | 3 | planned |
+| Retrieval, ranking, personalisation | Recommender: candidate generation, transparent scoring, learning from interactions | 4 | planned |
+| LLM agents with tools and memory | Career-assistant agent with tool calling, long-term memory, injection guard | 5 | planned |
+| APIs, end-to-end product | REST API with auth, streaming chat, UI | 6 | planned |
+| Evaluating and improving LLM output quality | Eval suites for search, recs, extraction and the agent | 7 | planned |
+| Docker and cloud deploys, reliability | Docker image, cloud deploy, metrics, retries, fallbacks | 8 | planned |
+| A live side project used by real people | Public deployment | 8 | planned |
+
+## Results
+
+Not measured yet. All numbers will come from runs saved in `evals/results/`
+with their commit hash and date.
+
+## Run locally
+
+Requirements: [uv](https://docs.astral.sh/uv/), Docker.
+
+```bash
+cp .env.example .env
+docker compose up -d db          # Postgres 17 + pgvector
+uv sync                          # install pinned dependencies
+uv run uvicorn jobmatch.api.app:app --reload
+curl localhost:8000/health
+```
+
+Or run everything in Docker: `docker compose up --build`.
+
+Checks (the same ones CI runs):
+
+```bash
+uv run ruff check . && uv run ruff format --check .
+uv run mypy src
+uv run pytest
+```
+
+## Repository layout
+
+```
+src/jobmatch/
+  api/       FastAPI app, middleware, routes
+  db/        models, sessions, migrations          (Phase 1)
+  ingest/    job source connectors and sync         (Phase 2)
+  search/    hybrid retrieval                       (Phase 3)
+  ranking/   recommendations and personalisation    (Phase 4)
+  agent/     career-assistant agent                 (Phase 5)
+  llm/       LLM and embedding interfaces
+  evals/     evaluation suites                      (Phase 7)
+tests/       unit and integration tests (no real LLM calls)
+evals/       eval datasets and saved results
+docs/        design notes (schema, queries, deploy)
+```
+
+## What I learned
+
+TODO
