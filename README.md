@@ -6,7 +6,7 @@ personalised recommendations with explanations, and offers a career-assistant
 agent that uses tools and remembers your preferences. Every quality claim is
 backed by an evaluation run saved in `evals/results/`.
 
-> Status: **Phase 0 (skeleton)**. Most features below are planned, not built yet.
+> Status: **Phase 1 (database design)**. Most features below are planned, not built yet.
 
 ## Skills shown
 
@@ -15,7 +15,7 @@ How each part of the project maps to the target job description.
 | Job description asks for | Where it shows up | Phase | Status |
 |---|---|---|---|
 | Python backends, shipping to production | FastAPI service, settings, JSON logs with request IDs, CI | 0 | done |
-| Designing tables and queries for a real system | Normalised Postgres schema, indexes, hand-written SQL in `docs/queries.md` | 1 | planned |
+| Designing tables and queries for a real system | Normalised Postgres schema ([docs/schema.md](docs/schema.md)), indexes for real query patterns, 6 tested hand-written queries ([docs/queries.md](docs/queries.md)) | 1 | done |
 | Large, constantly changing jobs index | Idempotent sync from public job APIs, change detection, expiry, dedup | 2 | planned |
 | LLM structured outputs | Pydantic-validated extraction of skills, seniority, salary from job text | 2 | planned |
 | Semantic search, embeddings | Hybrid full-text + pgvector retrieval with Reciprocal Rank Fusion, reranking | 3 | planned |
@@ -39,8 +39,10 @@ Requirements: [uv](https://docs.astral.sh/uv/), Docker.
 cp .env.example .env
 docker compose up -d db          # Postgres 17 + pgvector
 uv sync                          # install pinned dependencies
+uv run alembic upgrade head      # create the schema
 uv run uvicorn jobmatch.api.app:app --reload
-curl localhost:8000/health
+curl localhost:8000/health       # liveness
+curl localhost:8000/ready        # readiness (checks the database)
 ```
 
 Or run everything in Docker: `docker compose up --build`.
@@ -50,6 +52,9 @@ Checks (the same ones CI runs):
 ```bash
 uv run ruff check . && uv run ruff format --check .
 uv run mypy src
+# Database tests need Postgres running (docker compose up -d db) and this
+# variable set (it's in .env.example); without it they are skipped locally.
+export JOBMATCH_TEST_DATABASE_URL=postgresql+psycopg://jobmatch:jobmatch@localhost:5432/jobmatch_test
 uv run pytest
 ```
 
@@ -58,7 +63,7 @@ uv run pytest
 ```
 src/jobmatch/
   api/       FastAPI app, middleware, routes
-  db/        models, sessions, migrations          (Phase 1)
+  db/        models, sessions, migrations, SQL     (Phase 1)
   ingest/    job source connectors and sync         (Phase 2)
   search/    hybrid retrieval                       (Phase 3)
   ranking/   recommendations and personalisation    (Phase 4)
