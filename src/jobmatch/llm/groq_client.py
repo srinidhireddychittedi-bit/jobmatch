@@ -19,9 +19,15 @@ from jobmatch.llm.base import LLMError, LLMResponse, Message, Usage
 
 class GroqClient:
     def __init__(
-        self, api_key: str, model: str, timeout: float = 60.0, max_retries: int = 2
+        self,
+        api_key: str,
+        model: str,
+        timeout: float = 60.0,
+        max_retries: int = 5,
+        reasoning_effort: str = "",
     ) -> None:
         self.model = model
+        self.reasoning_effort = reasoning_effort
         self._client = groq.Groq(api_key=api_key, timeout=timeout, max_retries=max_retries)
 
     def complete(
@@ -32,6 +38,8 @@ class GroqClient:
         schema_name: str = "response",
     ) -> LLMResponse:
         kwargs: dict[str, Any] = {}
+        if self.reasoning_effort:
+            kwargs["reasoning_effort"] = self.reasoning_effort
         if json_schema is not None:
             # strict=True: the model's output is constrained to the schema.
             # Requires every property to be listed in "required" and

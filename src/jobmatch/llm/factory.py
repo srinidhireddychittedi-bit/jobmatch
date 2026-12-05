@@ -25,6 +25,8 @@ def make_llm(settings: Settings, model: str | None = None) -> LLMClient | None:
             api_key=settings.groq_api_key.get_secret_value(),
             model=model or settings.extraction_model,
             timeout=settings.llm_timeout_seconds,
+            max_retries=settings.llm_max_retries,
+            reasoning_effort=settings.llm_reasoning_effort,
         )
     if settings.llm_provider == "ollama":
         return OllamaClient(

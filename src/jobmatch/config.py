@@ -46,6 +46,14 @@ class Settings(BaseSettings):
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "llama3.1"
     llm_timeout_seconds: float = 60.0
+    # The Groq SDK retries 429/5xx itself, waiting as long as Retry-After says.
+    # With a per-minute token limit, a few retries ride out the limit instead
+    # of failing the call. (The first real run used the SDK default of 2.)
+    llm_max_retries: int = 5
+    # gpt-oss models "think" before answering, and that reasoning counts
+    # against the output budget and the rate limit. Extraction is a factual
+    # task, so "low" is enough. Set to "" to use the provider's default.
+    llm_reasoning_effort: Literal["", "low", "medium", "high"] = "low"
 
     # --- Embeddings ------------------------------------------------------------
     embedding_model: str = "BAAI/bge-small-en-v1.5"
