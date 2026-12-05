@@ -40,7 +40,7 @@ extraction backfill at `2ed10d4`):
 | Active jobs indexed and embedded | 1,206 | [after backfill](evals/results/ingestion_20261205_163028_2ed10d4.md) |
 | Cross-source duplicates found | 1 | first sync |
 | Jobs with LLM extraction | 74 (limited by the LLM's daily token quota; the rest are queued) | after backfill |
-| LLM cost of the first sync | $0.0404 for 64 extractions | first sync |
+| LLM cost of the first sync | $0.0405 for 64 extractions | first sync |
 | Output tokens per extraction | ~646 per attempt → 239 after setting `reasoning_effort=low` | after backfill |
 
 Search quality, agent and latency results: not measured yet.
