@@ -1,0 +1,23 @@
+{
+  "data": [
+    {
+      "slug": "werkstudent-data-munich-100002",
+      "company_name": "Muster AG",
+      "title": "Werkstudent Data Analytics",
+      "description": "<p>SQL und Python.</p>",
+      "remote": true,
+      "url": "https://www.arbeitnow.com/jobs/companies/muster-ag/werkstudent-data-munich-100002",
+      "tags": ["Remote"],
+      "job_types": ["hilfstätigkeit / student"],
+      "location": "Munich",
+      "created_at": 1796400000
+    }
+  ],
+  "links": {
+    "first": "https://www.arbeitnow.com/api/job-board-api?page=1",
+    "last": null,
+    "prev": "https://www.arbeitnow.com/api/job-board-api?page=1",
+    "next": null
+  },
+  "meta": {"current_page": 2, "from": 301, "path": "https://www.arbeitnow.com/api/job-board-api", "per_page": 300, "to": 301, "terms": "(truncated)", "info": "(truncated)"}
+}

@@ -1,0 +1,38 @@
+{
+  "00-warning": "Remotive main domain moved to remotive.com ...",
+  "0-legal-notice": "Legal warning - ... (truncated; recorded structure, synthetic job content)",
+  "job-count": 2,
+  "total-job-count": 2,
+  "jobs": [
+    {
+      "id": 1000001,
+      "url": "https://remotive.com/remote-jobs/software-dev/senior-python-engineer-1000001",
+      "title": "Senior Python Engineer ",
+      "company_name": "Example Analytics Inc. ",
+      "company_logo": "https://remotive.com/job/1000001/logo",
+      "category": "Software Development",
+      "tags": ["python", "django", "Postgres", "aws"],
+      "job_type": "full_time",
+      "publication_date": "2026-12-02T20:02:27",
+      "candidate_required_location": "Europe, EMEA",
+      "salary": "$85k - $155k",
+      "description": "<p>We build <strong>data tools</strong>.</p><ul><li>5+ years of Python</li><li>PostgreSQL &amp; AWS</li></ul>",
+      "company_logo_url": "https://remotive.com/job/1000001/logo"
+    },
+    {
+      "id": 1000002,
+      "url": "https://remotive.com/remote-jobs/writing/freelance-copywriter-1000002",
+      "title": "Freelance Copywriter",
+      "company_name": "Sample Agency",
+      "company_logo": "https://remotive.com/job/1000002/logo",
+      "category": "Writing",
+      "tags": [],
+      "job_type": "freelance",
+      "publication_date": "2026-12-03T08:00:00",
+      "candidate_required_location": "Worldwide",
+      "salary": "",
+      "description": "<p>Write things.</p>",
+      "company_logo_url": "https://remotive.com/job/1000002/logo"
+    }
+  ]
+}

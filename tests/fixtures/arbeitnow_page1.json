@@ -1,0 +1,23 @@
+{
+  "data": [
+    {
+      "slug": "backend-developer-berlin-100001",
+      "company_name": "Beispiel Software GmbH",
+      "title": "Backend Developer (m/w/d)",
+      "description": "&lt;p&gt;Build APIs in &lt;b&gt;Go&lt;/b&gt; and Python.&lt;/p&gt;",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/beispiel-software-gmbh/backend-developer-berlin-100001",
+      "tags": ["IT", "Software Development"],
+      "job_types": ["Full Time", "Mid"],
+      "location": "Berlin",
+      "created_at": 1796475659
+    }
+  ],
+  "links": {
+    "first": "https://www.arbeitnow.com/api/job-board-api?page=1",
+    "last": null,
+    "prev": null,
+    "next": "https://www.arbeitnow.com/api/job-board-api?page=2"
+  },
+  "meta": {"current_page": 1, "from": 1, "path": "https://www.arbeitnow.com/api/job-board-api", "per_page": 300, "to": 1, "terms": "(truncated)", "info": "(truncated)"}
+}
