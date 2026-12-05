@@ -7,6 +7,7 @@ from jobmatch.llm.base import LLMClient
 from jobmatch.llm.embeddings import Embedder, FastEmbedEmbedder
 from jobmatch.llm.groq_client import GroqClient
 from jobmatch.llm.ollama_client import OllamaClient
+from jobmatch.search.rerank import FastEmbedReranker, Reranker
 
 logger = logging.getLogger(__name__)
 
@@ -37,3 +38,7 @@ def make_llm(settings: Settings, model: str | None = None) -> LLMClient | None:
 
 def make_embedder(settings: Settings) -> Embedder:
     return FastEmbedEmbedder(settings.embedding_model)
+
+
+def make_reranker(settings: Settings) -> Reranker | None:
+    return FastEmbedReranker(settings.rerank_model) if settings.rerank_model else None
