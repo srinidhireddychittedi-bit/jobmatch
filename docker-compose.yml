@@ -27,6 +27,9 @@ services:
       JOBMATCH_ENVIRONMENT: local
       # Inside the compose network the database host is "db", not localhost.
       JOBMATCH_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-jobmatch}:${POSTGRES_PASSWORD:-jobmatch}@db:5432/${POSTGRES_DB:-jobmatch}
+    # Apply migrations, then start the API. (In production, migrations run
+    # as a separate release step instead: see docs/deploy.md, Phase 8.)
+    command: sh -c "alembic upgrade head && uvicorn jobmatch.api.app:app --host 0.0.0.0 --port 8000"
     ports:
       - "8000:8000"
     depends_on:

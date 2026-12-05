@@ -31,6 +31,10 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 FROM python:3.12-slim-trixie AS runtime
 RUN useradd --create-home --uid 1000 app
 COPY --from=builder --chown=app:app /app/.venv /app/.venv
+# Alembic config, so the image can run `alembic upgrade head` (the migration
+# scripts themselves ship inside the installed package).
+WORKDIR /app
+COPY --chown=app:app alembic.ini ./
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
 USER app
