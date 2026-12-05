@@ -151,6 +151,22 @@ Indexed on `(user_id, created_at DESC)` for "this user's recent activity" and
   agent message. `CHECK (num_nonnulls(job_id, message_id) = 1)` enforces
   *exactly one* target in the database, not just in application code.
 
+### Added for ingestion (Phase 2, second migration)
+- `jobs.source_payload JSONB`: the normalised source record. Final column
+  values are derived from it, so extraction can be re-run without re-fetching.
+- `jobs.extraction_hash`: the `content_hash` extraction was last applied to.
+  `extraction_hash <> content_hash` means "needs extraction": a work queue
+  that is just a query.
+- `jobs.duplicate_of_id` (self-referencing FK, `ON DELETE SET NULL`): marks a
+  posting as the same job as another. Search shows only rows where it is NULL.
+- `jobs.salary_text`: salary as written, for display and for the LLM.
+- `extraction_cache (input_hash, prompt_version)` primary key: LLM results
+  keyed by a hash of the exact input, not by job. The same text on another
+  source or after a re-sync costs nothing.
+- `ingest_runs`: one row per source per sync, with metrics as real columns
+  (not JSON) so the dashboard can sum and chart them with plain SQL.
+  Indexed on `(source_id, started_at DESC)`.
+
 ## Indexes and the queries they serve
 
 | Index | Serves |

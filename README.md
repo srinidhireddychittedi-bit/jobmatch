@@ -6,7 +6,7 @@ personalised recommendations with explanations, and offers a career-assistant
 agent that uses tools and remembers your preferences. Every quality claim is
 backed by an evaluation run saved in `evals/results/`.
 
-> Status: **Phase 1 (database design)**. Most features below are planned, not built yet.
+> Status: **Phase 2 (ingestion)**. Most features below are planned, not built yet.
 
 ## Skills shown
 
@@ -16,8 +16,8 @@ How each part of the project maps to the target job description.
 |---|---|---|---|
 | Python backends, shipping to production | FastAPI service, settings, JSON logs with request IDs, CI | 0 | done |
 | Designing tables and queries for a real system | Normalised Postgres schema ([docs/schema.md](docs/schema.md)), indexes for real query patterns, 6 tested hand-written queries ([docs/queries.md](docs/queries.md)) | 1 | done |
-| Large, constantly changing jobs index | Idempotent sync from public job APIs, change detection, expiry, dedup | 2 | planned |
-| LLM structured outputs | Pydantic-validated extraction of skills, seniority, salary from job text | 2 | planned |
+| Large, constantly changing jobs index | Idempotent sync from 3 public job APIs: change detection by content hash, safe expiry, cross-source dedup, per-run metrics ([docs/ingestion.md](docs/ingestion.md)) | 2 | done |
+| LLM structured outputs | Strict JSON-schema extraction validated with Pydantic, one retry, cached by input hash, prompt-injection guard | 2 | done |
 | Semantic search, embeddings | Hybrid full-text + pgvector retrieval with Reciprocal Rank Fusion, reranking | 3 | planned |
 | Retrieval, ranking, personalisation | Recommender: candidate generation, transparent scoring, learning from interactions | 4 | planned |
 | LLM agents with tools and memory | Career-assistant agent with tool calling, long-term memory, injection guard | 5 | planned |
@@ -40,6 +40,8 @@ cp .env.example .env
 docker compose up -d db          # Postgres 17 + pgvector
 uv sync                          # install pinned dependencies
 uv run alembic upgrade head      # create the schema
+uv run python -m jobmatch.ingest seed-skills
+uv run python -m jobmatch.ingest sync   # fetch jobs (respects each source's limits)
 uv run uvicorn jobmatch.api.app:app --reload
 curl localhost:8000/health       # liveness
 curl localhost:8000/ready        # readiness (checks the database)
@@ -64,7 +66,7 @@ uv run pytest
 src/jobmatch/
   api/       FastAPI app, middleware, routes
   db/        models, sessions, migrations, SQL     (Phase 1)
-  ingest/    job source connectors and sync         (Phase 2)
+  ingest/    source connectors, sync, extraction    (Phase 2)
   search/    hybrid retrieval                       (Phase 3)
   ranking/   recommendations and personalisation    (Phase 4)
   agent/     career-assistant agent                 (Phase 5)
