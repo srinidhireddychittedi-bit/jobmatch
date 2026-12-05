@@ -140,6 +140,8 @@ class Job(Base):
     salary_min: Mapped[int | None] = mapped_column(Integer)
     salary_max: Mapped[int | None] = mapped_column(Integer)
     currency: Mapped[str | None] = mapped_column(String(3))  # ISO 4217, e.g. "EUR"
+    # Salary as the posting wrote it ("$85k - $155k"), for display and for the LLM.
+    salary_text: Mapped[str | None] = mapped_column(Text)
 
     posted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
@@ -149,6 +151,18 @@ class Job(Base):
     # we skip re-embedding and re-extraction (Phase 2).
     content_hash: Mapped[str] = mapped_column(String(64))
     status: Mapped[str] = mapped_column(Text, server_default="active")
+
+    # The normalised source record (a RawJob as JSON). Final column values are
+    # derived from it + LLM extraction + rules, so extraction can be re-run
+    # without re-fetching from the source (see ingest/enrich.py).
+    source_payload: Mapped[dict[str, Any]] = mapped_column(JSONB, server_default="{}")
+    # The content_hash that LLM extraction was last applied to. When it differs
+    # from content_hash, the job still needs (re-)extraction. A work queue that
+    # is just a query: a crashed sync picks up where it left off.
+    extraction_hash: Mapped[str | None] = mapped_column(String(64))
+    # Set when this posting is the same job as another one (usually on another
+    # source). Search and recommendations show only rows where this is NULL.
+    duplicate_of_id: Mapped[int | None] = mapped_column(ForeignKey("jobs.id", ondelete="SET NULL"))
 
     # Full-text search document, maintained by Postgres itself (a STORED
     # generated column), so it can never drift from title/description.
@@ -254,6 +268,66 @@ class JobEmbedding(Base):
             postgresql_with={"m": 16, "ef_construction": 64},
             postgresql_ops={"embedding": "vector_cosine_ops"},
         ),
+    )
+
+
+class ExtractionCache(Base):
+    """LLM extraction results, keyed by a hash of exactly what the LLM was sent.
+
+    Keyed by the input text, not job id: the same text seen again (a re-sync,
+    the same posting on another source, a rebuilt jobs table) costs nothing.
+    """
+
+    __tablename__ = "extraction_cache"
+
+    input_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    prompt_version: Mapped[str] = mapped_column(Text, primary_key=True)
+    model: Mapped[str] = mapped_column(Text)
+    result: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    input_tokens: Mapped[int] = mapped_column(Integer)
+    output_tokens: Mapped[int] = mapped_column(Integer)
+    cost_usd: Mapped[Decimal] = mapped_column(Numeric(10, 6))
+    created_at: Mapped[datetime] = created_at_column()
+
+
+INGEST_RUN_STATUSES = ("running", "succeeded", "failed", "skipped")
+
+
+class IngestRun(Base):
+    """One sync of one source, with its metrics. Feeds the sync-health dashboard.
+
+    Metrics are real columns (not a JSON blob) so they can be summed,
+    charted and alerted on with plain SQL.
+    """
+
+    __tablename__ = "ingest_runs"
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    source_id: Mapped[int] = mapped_column(ForeignKey("sources.id", ondelete="CASCADE"))
+    status: Mapped[str] = mapped_column(Text)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    complete_listing: Mapped[bool | None] = mapped_column(Boolean)
+
+    fetched: Mapped[int] = mapped_column(Integer, server_default="0")
+    new: Mapped[int] = mapped_column(Integer, server_default="0")
+    updated: Mapped[int] = mapped_column(Integer, server_default="0")
+    unchanged: Mapped[int] = mapped_column(Integer, server_default="0")
+    expired: Mapped[int] = mapped_column(Integer, server_default="0")
+    duplicates: Mapped[int] = mapped_column(Integer, server_default="0")
+    extracted: Mapped[int] = mapped_column(Integer, server_default="0")
+    extraction_cache_hits: Mapped[int] = mapped_column(Integer, server_default="0")
+    embedded: Mapped[int] = mapped_column(Integer, server_default="0")
+    failed: Mapped[int] = mapped_column(Integer, server_default="0")
+    input_tokens: Mapped[int] = mapped_column(Integer, server_default="0")
+    output_tokens: Mapped[int] = mapped_column(Integer, server_default="0")
+    cost_usd: Mapped[Decimal] = mapped_column(Numeric(10, 6), server_default="0")
+    error: Mapped[str | None] = mapped_column(Text)
+
+    __table_args__ = (
+        one_of("status", INGEST_RUN_STATUSES),
+        # "Latest runs per source" for the dashboard and the min-interval check.
+        Index("ix_ingest_runs_source_id_started_at", "source_id", text("started_at DESC")),
     )
 
 
