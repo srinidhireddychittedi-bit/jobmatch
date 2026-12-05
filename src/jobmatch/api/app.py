@@ -11,9 +11,13 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 
 from jobmatch import __version__
+from jobmatch.api.deps import DbSession
 from jobmatch.api.middleware import request_id_middleware
 from jobmatch.config import get_settings
 from jobmatch.logging_config import configure_logging
@@ -54,9 +58,23 @@ def create_app() -> FastAPI:
 
         Deliberately does not touch the database. A load balancer restarts
         the app when this fails, and restarting won't fix a database outage.
-        A separate readiness check that includes the DB comes in Phase 1.
+        The database is checked by /ready instead.
         """
         return HealthResponse(status="ok", version=__version__, environment=settings.environment)
+
+    @app.get("/ready", tags=["ops"])
+    def ready(db: DbSession) -> JSONResponse:
+        """Readiness check: can this instance serve real traffic right now?
+
+        Returns 503 if the database is unreachable, so a deploy platform keeps
+        traffic away from this instance (or holds a rollout) until it recovers.
+        """
+        try:
+            db.execute(text("SELECT 1"))
+        except SQLAlchemyError:
+            logger.exception("readiness check failed: database unreachable")
+            return JSONResponse({"status": "unavailable", "database": "down"}, status_code=503)
+        return JSONResponse({"status": "ready", "database": "up"})
 
     return app
 
