@@ -99,12 +99,22 @@ validation as every other tool.
   embeddings. Each turn the 5 most relevant (preferences first) go into the
   prompt. Saving a memory within cosine 0.92 of an existing one of the same
   kind updates it instead of adding a copy (threshold not tuned yet).
-  Users list, edit and delete them via `/users/{id}/memories`.
+  Users list, edit and delete them via `/me/memories`.
 - **Preferences change results, not just the prompt:** `update_preferences`
   writes the profile columns search and ranking read. "No fintech" becomes
   `user_profiles.excluded_keywords = ['fintech']`, applied as a full-text
   `NOT` filter in agent search and in recommendations
   (`test_preferences_change_search_and_recommendations`).
+
+## Streaming
+
+`POST /me/agent/sessions/{id}/stream` runs the same turn as `/messages` but
+as Server-Sent Events (FastAPI's built-in `fastapi.sse`): a `tool` event as
+each tool call finishes, then one `reply` event with the final message, job
+ids and whole trace (or an `error` event). `stream_turn` in `loop.py` is a
+generator that yields those items; `run_turn` just runs it to the end, so the
+two endpoints can't drift apart. The reply is sent before the conversation is
+summarised, so the user never waits for the summary call.
 
 ## Not measured yet
 

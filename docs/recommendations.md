@@ -4,16 +4,17 @@ Code: [`src/jobmatch/profile/`](../src/jobmatch/profile/) (resume → profile) a
 [`src/jobmatch/ranking/`](../src/jobmatch/ranking/) (recommendations). Endpoints are in
 [`api/users.py`](../src/jobmatch/api/users.py).
 
-> **Temporary:** until auth lands in Phase 6, endpoints take `user_id` in the path, so
-> anyone can act as anyone. Don't deploy publicly before Phase 6.
+> All routes act on the signed-in user (token from `POST /auth/signup` or `/auth/login`,
+> sent as `Authorization: Bearer ...`); see [auth](auth.md).
 
 ## Profile: upload → review → save
 
 ```bash
-curl -s -X POST localhost:8000/users -H 'content-type: application/json' -d '{"email":"me@example.com"}'
-curl -s -X POST localhost:8000/users/1/resume -F 'file=@cv.pdf'         # draft, nothing saved
-curl -s -X PUT  localhost:8000/users/1/profile -H 'content-type: application/json' -d @reviewed.json
-curl -s 'localhost:8000/users/1/recommendations?limit=10'
+TOKEN=$(curl -s -X POST localhost:8000/auth/signup -H 'content-type: application/json' \
+  -d '{"email":"me@example.com","password":"a long passphrase"}' | python3 -c 'import sys,json; print(json.load(sys.stdin)["access_token"])')
+curl -s -X POST localhost:8000/me/resume -H "Authorization: Bearer $TOKEN" -F 'file=@cv.pdf'         # draft, nothing saved
+curl -s -X PUT  localhost:8000/me/profile -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' -d @reviewed.json
+curl -s 'localhost:8000/me/recommendations?limit=10' -H "Authorization: Bearer $TOKEN"
 ```
 
 1. **Extract text** (`resume_text.py`, using pypdf or python-docx). Uploads are untrusted, so every step has a limit:
@@ -121,7 +122,7 @@ Each result carries:
   - `concerns` (what pulled the score down)
   - `found_by` (which generators found the job)
 
-`GET /users/{id}/recommendations/{job_id}/summary` returns a two-sentence "why
+`GET /me/recommendations/{job_id}/summary` returns a two-sentence "why
 this job?" text. **The LLM only phrases facts it is given.** The reply is checked: if it
 names any vocabulary skill that isn't among the matched or missing skills (an invented
 requirement), it's discarded and the template text is used. A test covers this.

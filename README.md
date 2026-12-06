@@ -6,7 +6,7 @@ personalised recommendations with explanations, and offers a career-assistant
 agent that uses tools and remembers your preferences. Every quality claim is
 backed by an evaluation run saved in `evals/results/`.
 
-> Status: **Phase 5 (agent)**. Features from Phase 6 on are planned, not built yet.
+> Status: **Phase 6 (auth and streaming API done; web UI in progress)**. Features from Phase 7 on are planned, not built yet.
 
 ## Skills shown
 
@@ -64,11 +64,12 @@ curl localhost:8000/ready        # readiness (checks the database)
 curl -s localhost:8000/search -H 'content-type: application/json' \
   -d '{"query": "remote python backend jobs in Europe paying over 60k", "limit": 5}'
 # Profile and recommendations: see docs/recommendations.md for the full flow
-curl -s -X POST localhost:8000/users -H 'content-type: application/json' -d '{"email":"me@example.com"}'
-curl -s -X POST localhost:8000/users/1/resume -F 'file=@cv.pdf'   # returns a draft to review
+TOKEN=$(curl -s -X POST localhost:8000/auth/signup -H 'content-type: application/json' \
+  -d '{"email":"me@example.com","password":"a long passphrase"}' | python3 -c 'import sys,json; print(json.load(sys.stdin)["access_token"])')
+curl -s -X POST localhost:8000/me/resume -H "Authorization: Bearer $TOKEN" -F 'file=@cv.pdf'   # returns a draft to review
 # Agent (needs an LLM configured): see docs/agent.md
-curl -s -X POST localhost:8000/users/1/agent/sessions
-curl -s localhost:8000/users/1/agent/sessions/1/messages -H 'content-type: application/json' \
+curl -s -X POST localhost:8000/me/agent/sessions -H "Authorization: Bearer $TOKEN"
+curl -s localhost:8000/me/agent/sessions/1/messages -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' \
   -d '{"message": "Find remote backend jobs and never show me fintech"}'
 ```
 
