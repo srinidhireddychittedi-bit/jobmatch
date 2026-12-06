@@ -81,8 +81,10 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # Next generates global types (LayoutProps, PageProps) that tsc needs; a
+      # fresh checkout doesn't have them until `next typegen` (or a build) runs.
       - name: Type check
-        run: npx tsc --noEmit
+        run: npx next typegen && npx tsc --noEmit
 
       - name: Build
         run: npm run build
