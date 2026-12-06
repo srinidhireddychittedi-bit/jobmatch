@@ -6,7 +6,7 @@ personalised recommendations with explanations, and offers a career-assistant
 agent that uses tools and remembers your preferences. Every quality claim is
 backed by an evaluation run saved in `evals/results/`.
 
-> Status: **Phase 4 (recommendations)**. Features from Phase 5 on are planned, not built yet.
+> Status: **Phase 5 (agent)**. Features from Phase 6 on are planned, not built yet.
 
 ## Skills shown
 
@@ -22,7 +22,7 @@ How each part of the project maps to the target job description.
 | LLM structured outputs | Query understanding: typed query → search text + filters, with a rule-based fallback | 3 | done |
 | Retrieval, ranking, personalisation | Recommender: 3 candidate generators (profile vector, skill-overlap SQL, saved-jobs centroid), transparent weighted scoring, per-user weight learning from saves/dismisses, per-company diversity cap, data-computed skill gaps ([docs/recommendations.md](docs/recommendations.md)) | 4 | done |
 | LLM structured outputs | Resume (PDF/DOCX) → validated `CandidateProfile`, reviewed by the user before saving; LLM-phrased explanations checked against the facts | 4 | done |
-| LLM agents with tools and memory | Career-assistant agent with tool calling, long-term memory, injection guard | 5 | planned |
+| LLM agents with tools and memory | Career-assistant agent: hand-written tool-calling loop over 9 tools, Pydantic-validated arguments, per-turn tool budget, deterministic prompt-injection gate on write tools, long-term memory with embeddings, rolling conversation summary, full stored trace ([docs/agent.md](docs/agent.md)) | 5 | done |
 | APIs, end-to-end product | REST API with auth, streaming chat, UI | 6 | planned |
 | Evaluating and improving LLM output quality | Eval suites for search, recs, extraction and the agent | 7 | planned |
 | Docker and cloud deploys, reliability | Docker image, cloud deploy, metrics, retries, fallbacks | 8 | planned |
@@ -66,6 +66,10 @@ curl -s localhost:8000/search -H 'content-type: application/json' \
 # Profile and recommendations: see docs/recommendations.md for the full flow
 curl -s -X POST localhost:8000/users -H 'content-type: application/json' -d '{"email":"me@example.com"}'
 curl -s -X POST localhost:8000/users/1/resume -F 'file=@cv.pdf'   # returns a draft to review
+# Agent (needs an LLM configured): see docs/agent.md
+curl -s -X POST localhost:8000/users/1/agent/sessions
+curl -s localhost:8000/users/1/agent/sessions/1/messages -H 'content-type: application/json' \
+  -d '{"message": "Find remote backend jobs and never show me fintech"}'
 ```
 
 API docs (OpenAPI) at http://localhost:8000/docs.
