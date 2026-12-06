@@ -377,7 +377,8 @@ def run_scenario(
         run = Run(replies, read_db_state(session, user.id, before, replies))
         outcomes = [(*check(run),) for check in scenario.checks]
     finally:
-        nested.rollback()
+        if nested.is_active:
+            nested.rollback()
 
     return {
         "scenario": scenario.id,
@@ -515,9 +516,17 @@ def main() -> None:
         llm=make_llm(settings, model=settings.query_model or None),
         reranker=None,
     )
-    with Session(get_engine()) as session:
-        body = evaluate(session, services, llm, args.only, args.repeats)
-        session.rollback()
+    # The agent loop calls session.commit(). Joining the session to an outer transaction
+    # ("create_savepoint") turns those commits into savepoint releases, so the single
+    # rollback below still undoes everything the eval did.
+    with get_engine().connect() as connection:
+        outer = connection.begin()
+        session = Session(bind=connection, join_transaction_mode="create_savepoint")
+        try:
+            body = evaluate(session, services, llm, args.only, args.repeats)
+        finally:
+            session.close()
+            outer.rollback()
     report = results.stamp("agent", **body)
     stem = results.save(report, to_markdown(report))
     print(f"wrote {stem}.json and {stem}.md")
