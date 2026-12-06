@@ -17,6 +17,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from jobmatch import __version__
+from jobmatch.api.agent import router as agent_router
 from jobmatch.api.deps import DbSession
 from jobmatch.api.middleware import request_id_middleware
 from jobmatch.api.search import router as search_router
@@ -55,6 +56,7 @@ def create_app() -> FastAPI:
     app.middleware("http")(request_id_middleware)
     app.include_router(search_router)
     app.include_router(users_router)
+    app.include_router(agent_router)
 
     @app.get("/health", response_model=HealthResponse, tags=["ops"])
     def health() -> HealthResponse:
