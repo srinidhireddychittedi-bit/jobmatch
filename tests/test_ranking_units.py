@@ -73,6 +73,8 @@ def test_location_fit() -> None:
     assert location_fit(Job(remote_type="onsite", location="Munich"), remote_lover) == 0.6
     assert location_fit(Job(remote_type="onsite", location="Paris"), office_lover) == 0.0
     assert location_fit(Job(remote_type="onsite", location="Paris"), nowhere) == UNKNOWN
+    # No stated preference at all: a remote job gets no bonus over any other.
+    assert location_fit(Job(remote_type="remote", location="USA"), nowhere) == UNKNOWN
 
 
 def test_salary_fit() -> None:

@@ -29,7 +29,14 @@
    "arbeitnow:backend-engineer-ii-cardiff-336524": 2,
    "jobicy:149971": 1,
    "jobicy:149994": 1,
-   "jobicy:167457": 0
+   "jobicy:167457": 0,
+   "arbeitnow:senior-software-engineer-platform-paris-paris-france-396535": 1,
+   "arbeitnow:senior-frontend-developer-zurich-398303": 0,
+   "arbeitnow:senior-devops-engineer-ai-infrastructure-berlin-12322": 0,
+   "arbeitnow:cloud-native-senior-architect-portworx-emea-munich-127978": 0,
+   "arbeitnow:cloud-native-senior-architect-portworx-emea-staines-252847": 0,
+   "arbeitnow:senior-devops-engineer-80-100-bern-265842": 0,
+   "arbeitnow:senior-software-engineer-containers-120070": 1
   },
   "data_ml": {
    "arbeitnow:machine-learning-engineer-london-385139": 2,
@@ -55,7 +62,13 @@
    "arbeitnow:staff-machine-learning-engineer-content-intelligence-london-428518": 2,
    "jobicy:167549": 1,
    "jobicy:149994": 0,
-   "jobicy:149966": 0
+   "jobicy:149966": 0,
+   "arbeitnow:ai-engineer-amsterdam-netherlands-290954": 2,
+   "arbeitnow:medior-data-engineer-utrecht-137954": 1,
+   "arbeitnow:machine-learning-engineer-detect-track-distillation-zurich-187042": 2,
+   "arbeitnow:ai-rd-software-engineer-multilinguality-heidelberg-165524": 2,
+   "arbeitnow:machine-learning-engineer-detect-track-distillation-lausanne-300647": 2,
+   "jobicy:167553": 0
   },
   "devops": {
    "jobicy:149978": 1,
@@ -84,7 +97,12 @@
    "jobicy:149988": 0,
    "jobicy:149971": 0,
    "arbeitnow:devops-engineer-ii-arcgis-location-services-edinburgh-487892": 2,
-   "arbeitnow:senior-devops-engineer-ai-infrastructure-berlin-212124": 2
+   "arbeitnow:senior-devops-engineer-ai-infrastructure-berlin-212124": 2,
+   "arbeitnow:senior-devops-engineer-cologne-413675": 2,
+   "arbeitnow:technical-leader-network-infrastructure-emea-amsterdam-94626": 1,
+   "arbeitnow:senior-software-engineer-362399": 0,
+   "arbeitnow:senior-backend-engineer-golang-business-account-berlin-404167": 0,
+   "arbeitnow:senior-platform-engineer-basel-211722": 2
   },
   "frontend": {
    "arbeitnow:remote-senior-ux-ui-designer-rotterdam-345297": 0,
@@ -112,7 +130,10 @@
    "arbeitnow:senior-backend-engineer-golang-business-account-berlin-404167": 0,
    "arbeitnow:senior-fullstack-ai-engineer-berlin-310374": 1,
    "arbeitnow:senior-devops-engineer-80-100-bern-265842": 0,
-   "arbeitnow:senior-forward-deployed-engineer-ai-fullstack-berlin-241236": 1
+   "arbeitnow:senior-forward-deployed-engineer-ai-fullstack-berlin-241236": 1,
+   "arbeitnow:devops-engineer-enschede-129972": 0,
+   "arbeitnow:senior-programmer-cambridge-hybrid-398550": 0,
+   "arbeitnow:senior-net-developer-luzern-53695": 0
   },
   "product": {
    "jobicy:158942": 2,
@@ -140,7 +161,13 @@
    "jobicy:158946": 2,
    "arbeitnow:product-manager-ai-finance-london-46475": 2,
    "jobicy:158938": 2,
-   "arbeitnow:product-marketing-manager-growth-london-107928": 0
+   "arbeitnow:product-marketing-manager-growth-london-107928": 0,
+   "arbeitnow:senior-product-marketing-manager-ai-commerce-leicester-19784": 0,
+   "arbeitnow:product-manager-uk-london-hybrid-146782": 2,
+   "arbeitnow:product-marketeer-ai-saas-zurich-421851": 0,
+   "arbeitnow:data-ia-product-manager-lille-341908": 2,
+   "arbeitnow:senior-crm-lifecycle-consultant-108814": 0,
+   "arbeitnow:senior-product-manager-core-experience-playback-london-186230": 2
   },
   "customer_success": {
    "jobicy:149943": 2,
@@ -169,7 +196,11 @@
    "arbeitnow:senior-customer-success-manager-berlin-44223": 2,
    "arbeitnow:enterprise-customer-success-manager-london-2278": 2,
    "arbeitnow:customer-success-manager-saas-rothenburg-282956": 2,
-   "arbeitnow:senior-sales-executive-mwd-100-remote-de-saas-iot-proptech-hamburg-331674": 0
+   "arbeitnow:senior-sales-executive-mwd-100-remote-de-saas-iot-proptech-hamburg-331674": 0,
+   "arbeitnow:senior-salesforce-developer-416396": 0,
+   "arbeitnow:account-executive-midmarket-french-london-201539": 0,
+   "arbeitnow:vp-customer-success-munich-404791": 1,
+   "arbeitnow:senior-key-account-manager-saas-munchen-10954": 1
   },
   "designer": {
    "arbeitnow:senior-product-designer-berlin-168848": 2,
@@ -193,7 +224,10 @@
    "arbeitnow:senior-product-manager-h-f-19905": 0,
    "arbeitnow:senior-product-designer-post-booking-experience-rotterdam-324532": 2,
    "arbeitnow:instructional-designer-customer-education-enablement-london-202779": 0,
-   "jobicy:158942": 0
+   "jobicy:158942": 0,
+   "arbeitnow:senior-grafik-designer-project-coordinator-berlin-39100": 1,
+   "arbeitnow:senior-business-developer-h-f-paris-227806": 0,
+   "arbeitnow:praktikum-product-marketing-berlin-93761": 0
   },
   "security": {
    "jobicy:167467": 0,
@@ -220,7 +254,10 @@
    "arbeitnow:senior-solutions-architect-security-specialist-111482": 1,
    "arbeitnow:security-engineer-amsterdam-220378": 2,
    "jobicy:167463": 0,
-   "jobicy:158952": 0
+   "jobicy:158952": 0,
+   "arbeitnow:software-test-engineer-amsterdam-269154": 0,
+   "arbeitnow:senior-embedded-software-test-engineer-amsterdam-367324": 0,
+   "arbeitnow:senior-software-engineer-362399": 0
   }
  }
 }

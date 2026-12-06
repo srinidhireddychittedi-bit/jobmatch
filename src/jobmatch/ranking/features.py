@@ -93,6 +93,11 @@ def seniority_fit(job_level: str | None, user_level: str | None) -> float:
 
 def location_fit(job: Job, profile: CandidateProfile) -> float:
     preference = profile.remote_preference
+    if preference is None and not profile.locations:
+        # The candidate said nothing about where: location can't favour any job. Found by
+        # the Phase 7 eval: without this, every remote job got 1.0 and every other job 0.5,
+        # a bonus for remote roles nobody asked for (evals/results/recommendations_*).
+        return UNKNOWN
     if job.remote_type == "remote":
         # A remote job fits anyone, but someone who wants an office fits it a bit less.
         return 1.0 if preference in (None, "remote") else 0.7
