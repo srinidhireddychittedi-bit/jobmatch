@@ -1,0 +1,200 @@
+{
+  "suite": "recommendations",
+  "generated_at": "2026-12-06T08:42:13+00:00",
+  "commit": "f270abc",
+  "n_judged": 203,
+  "active_jobs": 1206,
+  "jobs_with_skills": 75,
+  "summary": {
+    "vector_only": {
+      "ndcg@10": 0.6667585387436161,
+      "precision@10": 0.4875
+    },
+    "cold_start": {
+      "ndcg@10": 0.46912011410039034,
+      "precision@10": 0.3625
+    },
+    "personalised": {
+      "ndcg@10": 0.5421633527269142,
+      "precision@10": 0.425
+    }
+  },
+  "ndcg_differences": {
+    "cold_start - vector_only": {
+      "diff": -0.1976384246432258,
+      "ci95": [
+        -0.3349978481995966,
+        -0.0722559328663698
+      ]
+    },
+    "personalised - cold_start": {
+      "diff": 0.0730432386265238,
+      "ci95": [
+        0.02548686223517215,
+        0.12019374853788639
+      ]
+    }
+  },
+  "profiles": [
+    {
+      "profile": "backend",
+      "saved": 3,
+      "dismissed": 3,
+      "vector_only": {
+        "ndcg@10": 0.6320200186505589,
+        "precision@10": 0.4,
+        "unlabelled_in_top10": 0
+      },
+      "cold_start": {
+        "ndcg@10": 0.5644529401701474,
+        "precision@10": 0.5,
+        "unlabelled_in_top10": 0
+      },
+      "personalised": {
+        "ndcg@10": 0.5479205517521585,
+        "precision@10": 0.4,
+        "unlabelled_in_top10": 0
+      }
+    },
+    {
+      "profile": "data_ml",
+      "saved": 3,
+      "dismissed": 3,
+      "vector_only": {
+        "ndcg@10": 0.7097203799793694,
+        "precision@10": 0.4,
+        "unlabelled_in_top10": 0
+      },
+      "cold_start": {
+        "ndcg@10": 0.477709049592137,
+        "precision@10": 0.4,
+        "unlabelled_in_top10": 0
+      },
+      "personalised": {
+        "ndcg@10": 0.479678841459153,
+        "precision@10": 0.4,
+        "unlabelled_in_top10": 0
+      }
+    },
+    {
+      "profile": "devops",
+      "saved": 3,
+      "dismissed": 3,
+      "vector_only": {
+        "ndcg@10": 0.4929091326715387,
+        "precision@10": 0.3,
+        "unlabelled_in_top10": 0
+      },
+      "cold_start": {
+        "ndcg@10": 0.3826435211899906,
+        "precision@10": 0.2,
+        "unlabelled_in_top10": 0
+      },
+      "personalised": {
+        "ndcg@10": 0.5429320989976312,
+        "precision@10": 0.4,
+        "unlabelled_in_top10": 0
+      }
+    },
+    {
+      "profile": "frontend",
+      "saved": 3,
+      "dismissed": 3,
+      "vector_only": {
+        "ndcg@10": 0.4223566414655612,
+        "precision@10": 0.1,
+        "unlabelled_in_top10": 0
+      },
+      "cold_start": {
+        "ndcg@10": 0.27651318521022733,
+        "precision@10": 0.1,
+        "unlabelled_in_top10": 0
+      },
+      "personalised": {
+        "ndcg@10": 0.4208272420454373,
+        "precision@10": 0.1,
+        "unlabelled_in_top10": 0
+      }
+    },
+    {
+      "profile": "product",
+      "saved": 3,
+      "dismissed": 3,
+      "vector_only": {
+        "ndcg@10": 0.7975167679274938,
+        "precision@10": 0.7,
+        "unlabelled_in_top10": 0
+      },
+      "cold_start": {
+        "ndcg@10": 0.8698739994728926,
+        "precision@10": 0.8,
+        "unlabelled_in_top10": 0
+      },
+      "personalised": {
+        "ndcg@10": 0.8698739994728926,
+        "precision@10": 0.8,
+        "unlabelled_in_top10": 0
+      }
+    },
+    {
+      "profile": "customer_success",
+      "saved": 3,
+      "dismissed": 3,
+      "vector_only": {
+        "ndcg@10": 1.0,
+        "precision@10": 1.0,
+        "unlabelled_in_top10": 0
+      },
+      "cold_start": {
+        "ndcg@10": 0.48077928886293575,
+        "precision@10": 0.4,
+        "unlabelled_in_top10": 0
+      },
+      "personalised": {
+        "ndcg@10": 0.5434656621367673,
+        "precision@10": 0.5,
+        "unlabelled_in_top10": 0
+      }
+    },
+    {
+      "profile": "designer",
+      "saved": 3,
+      "dismissed": 3,
+      "vector_only": {
+        "ndcg@10": 0.7660164291335976,
+        "precision@10": 0.6,
+        "unlabelled_in_top10": 0
+      },
+      "cold_start": {
+        "ndcg@10": 0.6736297464241298,
+        "precision@10": 0.5,
+        "unlabelled_in_top10": 0
+      },
+      "personalised": {
+        "ndcg@10": 0.8254612838486163,
+        "precision@10": 0.7,
+        "unlabelled_in_top10": 0
+      }
+    },
+    {
+      "profile": "security",
+      "saved": 3,
+      "dismissed": 3,
+      "vector_only": {
+        "ndcg@10": 0.5135289401208097,
+        "precision@10": 0.4,
+        "unlabelled_in_top10": 0
+      },
+      "cold_start": {
+        "ndcg@10": 0.02735918188066238,
+        "precision@10": 0.0,
+        "unlabelled_in_top10": 0
+      },
+      "personalised": {
+        "ndcg@10": 0.10714714210265704,
+        "precision@10": 0.1,
+        "unlabelled_in_top10": 0
+      }
+    }
+  ]
+}
