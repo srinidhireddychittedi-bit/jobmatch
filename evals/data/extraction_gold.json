@@ -1,0 +1,431 @@
+{
+ "note": "Gold labels for the extraction eval, written by Claude (an AI assistant) on 2026-12-06 by reading the exact text the model sees, following the extraction prompt's own rules (only what is stated; seniority only if clear; remote only if stated). NOT human-verified. 'skip' lists fields left out of scoring for that posting because the text is genuinely ambiguous. Sample: 30 postings with 300-3200 characters of text, 10 of them chosen because they mention pay, seeded (seed 7).",
+ "labelled_by": "Claude (AI assistant)",
+ "labelled_on": "2026-12-06",
+ "gold": {
+  "arbeitnow:remote-senior-sales-development-representative-netherlands-123964": {
+   "title": "Senior Sales Development Representative",
+   "seniority": "senior",
+   "remote_type": "remote",
+   "employment_type": "full_time",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [
+    "salesforce",
+    "hubspot",
+    "apollo",
+    "linkedin sales navigator",
+    "cold calling"
+   ],
+   "skip": []
+  },
+  "arbeitnow:customer-support-engineer-uk-phaselaw-london-406015": {
+   "title": "Customer Support Engineer (UK) — Phaselaw",
+   "seniority": null,
+   "remote_type": null,
+   "employment_type": "full_time",
+   "salary_min": 35000,
+   "salary_max": 45000,
+   "salary_currency": "GBP",
+   "required_skills": [],
+   "skip": []
+  },
+  "arbeitnow:kfz-mechatroniker-wohnmobiltechniker-vollzeit-unbefristet-in-koln-dusseldorf-dormagen-155938": {
+   "title": "Kfz-Mechatroniker / Wohnmobiltechniker (m/w/d) – Vollzeit, unbefristet in Köln/Düsseldorf",
+   "seniority": null,
+   "remote_type": null,
+   "employment_type": "full_time",
+   "salary_min": null,
+   "salary_max": 45000,
+   "salary_currency": "EUR",
+   "required_skills": [],
+   "skip": []
+  },
+  "arbeitnow:ingenieur-avant-vente-cvc-h-f-paris-129090": {
+   "title": "Ingénieur Avant-Vente CVC H/F",
+   "seniority": null,
+   "remote_type": "hybrid",
+   "employment_type": null,
+   "salary_min": 40000,
+   "salary_max": 50000,
+   "salary_currency": "EUR",
+   "required_skills": [
+    "microsoft office"
+   ],
+   "skip": []
+  },
+  "arbeitnow:customer-success-manager-walldorf-96726": {
+   "title": "Customer Success Manager",
+   "seniority": null,
+   "remote_type": "onsite",
+   "employment_type": "part_time",
+   "salary_min": 52000,
+   "salary_max": 72000,
+   "salary_currency": "EUR",
+   "required_skills": [],
+   "skip": []
+  },
+  "arbeitnow:business-development-marketing-coordinator-munich-368355": {
+   "title": "Business Development & Marketing Coordinator (m/w/d)",
+   "seniority": null,
+   "remote_type": null,
+   "employment_type": null,
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [],
+   "skip": [
+    "remote_type"
+   ]
+  },
+  "jobicy:167562": {
+   "title": "Account Manager - Rigid Packaging Distribution (Territory-Based Outside Sales)",
+   "seniority": null,
+   "remote_type": "remote",
+   "employment_type": null,
+   "salary_min": 120000,
+   "salary_max": 170000,
+   "salary_currency": "USD",
+   "required_skills": [
+    "salesforce"
+   ],
+   "skip": [
+    "seniority"
+   ]
+  },
+  "arbeitnow:head-of-affiliation-influence-marketing-paris-358423": {
+   "title": "Head of Affiliation & Influence Marketing",
+   "seniority": "lead",
+   "remote_type": "hybrid",
+   "employment_type": null,
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": "EUR",
+   "required_skills": [],
+   "skip": [
+    "salary_min",
+    "salary_max"
+   ]
+  },
+  "arbeitnow:business-development-marketing-coordinator-frankfurt-am-main-179698": {
+   "title": "Business Development & Marketing Coordinator (m/w/d)",
+   "seniority": null,
+   "remote_type": null,
+   "employment_type": null,
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [],
+   "skip": [
+    "remote_type"
+   ]
+  },
+  "arbeitnow:kfz-mechatroniker-wohnmobiltechniker-vollzeit-unbefristet-in-berlin-berlin-128341": {
+   "title": "Kfz-Mechatroniker / Wohnmobiltechniker (m/w/d) – Vollzeit, unbefristet in Berlin",
+   "seniority": null,
+   "remote_type": null,
+   "employment_type": "full_time",
+   "salary_min": null,
+   "salary_max": 45000,
+   "salary_currency": "EUR",
+   "required_skills": [],
+   "skip": []
+  },
+  "arbeitnow:betriebswirtschaftliche-begleitung-20-30-std-wtl-oldenburg-in-holstein-45100": {
+   "title": "Betriebswirtschaftliche Begleitung (m/w/d) 20 - 30 Std. / wtl.",
+   "seniority": null,
+   "remote_type": "hybrid",
+   "employment_type": "part_time",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [
+    "microsoft office"
+   ],
+   "skip": []
+  },
+  "arbeitnow:softwarearchitekt-embedded-systems-dresden-334904": {
+   "title": "Softwarearchitekt Embedded Systems (m/w/d) Dresden",
+   "seniority": null,
+   "remote_type": "hybrid",
+   "employment_type": null,
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [
+    "c",
+    "c++",
+    "python"
+   ],
+   "skip": []
+  },
+  "arbeitnow:senior-it-systemadministrator-holzkirchen-229321": {
+   "title": "(Senior) IT-Systemadministrator (m/w/d)",
+   "seniority": null,
+   "remote_type": "hybrid",
+   "employment_type": null,
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [
+    "windows server"
+   ],
+   "skip": [
+    "seniority"
+   ]
+  },
+  "arbeitnow:mitarbeiter-valuation-pe-fonds-zurich-282117": {
+   "title": "Mitarbeiter Valuation PE Fonds",
+   "seniority": null,
+   "remote_type": null,
+   "employment_type": null,
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [
+    "excel",
+    "microsoft office"
+   ],
+   "skip": []
+  },
+  "arbeitnow:content-manager-munich-379704": {
+   "title": "Content Manager",
+   "seniority": null,
+   "remote_type": null,
+   "employment_type": null,
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [],
+   "skip": []
+  },
+  "arbeitnow:softwareentwickler-automatisierungstechnik-sps-munich-103924": {
+   "title": "Softwareentwickler Automatisierungstechnik SPS (m/w/d)",
+   "seniority": null,
+   "remote_type": null,
+   "employment_type": null,
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [
+    "siemens s7",
+    "tia portal",
+    "wincc"
+   ],
+   "skip": []
+  },
+  "arbeitnow:senior-expert-it-lead-architekt-data-management-refnr-48481-zurich-446824": {
+   "title": "Senior Expert IT Lead Architekt (m/w/d) - Data Management (Ref.Nr.: 48481)",
+   "seniority": null,
+   "remote_type": "hybrid",
+   "employment_type": null,
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [
+    "domain-driven design",
+    "arc42",
+    "safe"
+   ],
+   "skip": [
+    "seniority",
+    "employment_type"
+   ]
+  },
+  "arbeitnow:senior-test-automation-engineer-playwright-zurich-441999": {
+   "title": "Senior Test Automation Engineer - Playwright",
+   "seniority": "senior",
+   "remote_type": null,
+   "employment_type": null,
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [
+    "playwright",
+    "java",
+    "rest",
+    "graphql",
+    "angular",
+    "typescript",
+    "jenkins",
+    "gradle",
+    "ci/cd"
+   ],
+   "skip": []
+  },
+  "arbeitnow:technischer-vertriebsmitarbeiter-aussendienst-munich-216228": {
+   "title": "Technischer Vertriebsmitarbeiter Außendienst (m/w/d)",
+   "seniority": null,
+   "remote_type": null,
+   "employment_type": null,
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [],
+   "skip": [
+    "remote_type"
+   ]
+  },
+  "arbeitnow:sap-s-4hana-solution-architect-logistics-zurich-148109": {
+   "title": "SAP S/4HANA Solution Architect – Logistics",
+   "seniority": null,
+   "remote_type": null,
+   "employment_type": null,
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [
+    "sap s/4hana"
+   ],
+   "skip": []
+  },
+  "arbeitnow:online-marketing-manager-munich-66884": {
+   "title": "Online Marketing Manager (m/w/d)",
+   "seniority": null,
+   "remote_type": null,
+   "employment_type": null,
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [
+    "google ads",
+    "meta ads"
+   ],
+   "skip": []
+  },
+  "arbeitnow:werkstudent-ki-entwicklung-mit-ubernahmeperspektive-oberhaching-326065": {
+   "title": "Werkstudent (m/w/d) KI-Entwicklung mit Übernahmeperspektive",
+   "seniority": null,
+   "remote_type": null,
+   "employment_type": null,
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": "EUR",
+   "required_skills": [
+    "python",
+    "typescript",
+    "git",
+    "n8n"
+   ],
+   "skip": [
+    "seniority",
+    "remote_type",
+    "employment_type",
+    "salary_min",
+    "salary_max"
+   ]
+  },
+  "arbeitnow:project-engineer-primary-technology-zurich-287810": {
+   "title": "Project Engineer Primary Technology (m/f/d)",
+   "seniority": null,
+   "remote_type": null,
+   "employment_type": "full_time",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [],
+   "skip": [
+    "remote_type"
+   ]
+  },
+  "arbeitnow:burokaufmann-munich-303862": {
+   "title": "Bürokaufmann (m/w/d)",
+   "seniority": null,
+   "remote_type": "hybrid",
+   "employment_type": null,
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [
+    "microsoft office"
+   ],
+   "skip": []
+  },
+  "jobicy:167415": {
+   "title": "SMM&Comms Specialist",
+   "seniority": null,
+   "remote_type": null,
+   "employment_type": null,
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [],
+   "skip": []
+  },
+  "arbeitnow:werkstudent-talent-acquisition-berlin-175191": {
+   "title": "Werkstudent (m/w/d) Talent Acquisition",
+   "seniority": null,
+   "remote_type": null,
+   "employment_type": null,
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [
+    "microsoft office"
+   ],
+   "skip": [
+    "seniority",
+    "employment_type"
+   ]
+  },
+  "arbeitnow:technischer-redakteur-ersatzteildokumentation-munich-87601": {
+   "title": "Technischer Redakteur Ersatzteildokumentation (m/w/d)",
+   "seniority": null,
+   "remote_type": null,
+   "employment_type": null,
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [],
+   "skip": []
+  },
+  "arbeitnow:iot-embedded-systems-engineer-bern-33129": {
+   "title": "IoT Embedded Systems Engineer",
+   "seniority": null,
+   "remote_type": null,
+   "employment_type": null,
+   "salary_min": null,
+   "salary_max": null,
+   "salary_currency": null,
+   "required_skills": [
+    "arm cortex",
+    "esp32",
+    "stm32",
+    "ble"
+   ],
+   "skip": []
+  },
+  "arbeitnow:projektleiter-gebaudetechnik-sanitar-heizung-fr-wohlen-68649": {
+   "title": "Projektleiter Gebäudetechnik Sanitär / Heizung (FR)",
+   "seniority": null,
+   "remote_type": null,
+   "employment_type": null,
+   "salary_min": 100000,
+   "salary_max": 120000,
+   "salary_currency": "CHF",
+   "required_skills": [
+    "microsoft office"
+   ],
+   "skip": [
+    "remote_type",
+    "employment_type"
+   ]
+  },
+  "arbeitnow:praktikum-administration-markom-100-ab-januar-2027-winterthur-391453": {
+   "title": "Praktikum Administration & MarKom 100 % ab Januar 2027",
+   "seniority": "intern",
+   "remote_type": null,
+   "employment_type": "internship",
+   "salary_min": 1400,
+   "salary_max": 1800,
+   "salary_currency": "CHF",
+   "required_skills": [
+    "microsoft 365"
+   ],
+   "skip": [
+    "remote_type"
+   ]
+  }
+ }
+}
