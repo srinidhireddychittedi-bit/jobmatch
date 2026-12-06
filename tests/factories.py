@@ -8,8 +8,10 @@ import hashlib
 from datetime import UTC, datetime
 from typing import Any
 
+from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
+from jobmatch.api.auth import create_token
 from jobmatch.db.models import Company, Job, Skill, Source, User
 from jobmatch.ingest.connectors.base import RawJob
 
@@ -69,6 +71,12 @@ def make_user(db: Session, email: str | None = None) -> User:
     user = User(email=email or f"user{_next()}@example.com")
     db.add(user)
     db.flush()
+    return user
+
+
+def sign_in(client: TestClient, user: User) -> User:
+    """Make every later request from `client` come from `user` (sends their token)."""
+    client.headers["Authorization"] = f"Bearer {create_token(user.id)}"
     return user
 
 

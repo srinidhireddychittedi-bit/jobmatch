@@ -20,6 +20,7 @@ for the LLM itself live in the client (llm/groq_client.py).
 import json
 import logging
 import time
+from collections.abc import Iterator
 from typing import Any, Literal
 
 from pydantic import BaseModel, ValidationError
@@ -82,6 +83,20 @@ class AgentReply(BaseModel):
 def run_turn(
     session: Session, agent_session: AgentSession, user_message: str, ctx: ToolContext
 ) -> AgentReply:
+    """Run one turn to the end and return the reply (the non-streaming API)."""
+    reply: AgentReply | None = None
+    for item in stream_turn(session, agent_session, user_message, ctx):
+        if isinstance(item, AgentReply):
+            reply = item
+    assert reply is not None  # stream_turn always ends with the reply
+    return reply
+
+
+def stream_turn(
+    session: Session, agent_session: AgentSession, user_message: str, ctx: ToolContext
+) -> Iterator[TraceStep | AgentReply]:
+    """The loop itself, as a generator: yields each tool step the moment it finishes
+    (so the UI can show progress), then the final AgentReply."""
     started = time.monotonic()
     messages = build_prompt(session, agent_session, user_message, ctx)
     _store(session, agent_session, role="user", content=user_message)
@@ -147,6 +162,7 @@ def run_turn(
                 step = execute(call.name, call.arguments, user_message, ctx, calls_made)
                 calls_made += 1
             trace.append(step)
+            yield step
             content = json.dumps({"status": step.status, "result": step.result}, default=str)
             messages.append(
                 {
@@ -179,8 +195,7 @@ def run_turn(
     )  # fmt: skip
     session.commit()
 
-    summarise_if_long(session, agent_session, ctx)
-    return AgentReply(
+    reply = AgentReply(
         session_id=agent_session.id,
         message=final.message,
         job_ids=job_ids,
@@ -191,6 +206,9 @@ def run_turn(
         output_tokens=usage.output_tokens,
         latency_ms=_ms(started),
     )
+    # Send the reply first; summarising (one more LLM call) happens after the user has it.
+    yield reply
+    summarise_if_long(session, agent_session, ctx)
 
 
 def execute(

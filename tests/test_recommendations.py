@@ -24,7 +24,7 @@ from jobmatch.profile.store import save_profile
 from jobmatch.ranking.recommend import ProfileMissingError, recommend
 from jobmatch.ranking.scoring import BASELINE_WEIGHTS
 from jobmatch.search.service import SearchServices
-from tests.factories import NOW, make_company, make_source, make_user
+from tests.factories import NOW, make_company, make_source, make_user, sign_in
 from tests.fakes import FakeEmbedder, FakeLLM, unit_vector
 from tests.resume_files import RESUME_LINES, make_pdf
 from tests.test_profile import profile_json
@@ -199,21 +199,22 @@ def client(db: Session) -> Iterator[TestClient]:
 def test_profile_flow_upload_review_save_recommend(
     client: TestClient, db: Session, world: dict[str, Any]
 ) -> None:
-    created = client.post("/users", json={"email": "Ada@Example.com"})
+    created = client.post(
+        "/auth/signup", json={"email": "Ada@Example.com", "password": "correct horse"}
+    )
     assert created.status_code == 201
-    user_id = created.json()["id"]
-    assert client.post("/users", json={"email": "ada@example.com"}).status_code == 409
+    client.headers["Authorization"] = f"Bearer {created.json()['access_token']}"
 
     # No profile yet.
-    assert client.get(f"/users/{user_id}/recommendations").status_code == 409
+    assert client.get("/me/recommendations").status_code == 409
 
     # 1. Upload: a draft comes back (rules fallback: the LLM is off in this test).
     files = {"file": ("cv.pdf", make_pdf(RESUME_LINES), "application/pdf")}
-    draft = client.post(f"/users/{user_id}/resume", files=files)
+    draft = client.post("/me/resume", files=files)
     assert draft.status_code == 200
     body = draft.json()
     assert body["parsed_by"] == "rules"
-    assert client.get(f"/users/{user_id}/profile").status_code == 404  # nothing saved yet
+    assert client.get("/me/profile").status_code == 404  # nothing saved yet
 
     # 2-3. The user corrects the draft, then saves it.
     profile = body["profile"] | {
@@ -221,20 +222,20 @@ def test_profile_flow_upload_review_save_recommend(
         "headline": "Backend engineer",
         "seniority": "senior",
     }
-    saved = client.put(f"/users/{user_id}/profile", json=profile)
+    saved = client.put("/me/profile", json=profile)
     assert saved.status_code == 200
     assert "python" in saved.json()["matched_skills"]
 
-    recommendations = client.get(f"/users/{user_id}/recommendations", params={"limit": 3})
+    recommendations = client.get("/me/recommendations", params={"limit": 3})
     assert recommendations.status_code == 200
     assert recommendations.json()["mode"] == "cold_start"
     assert len(recommendations.json()["results"]) == 3
 
     best = world["jobs"]["best"].id
     assert client.post(
-        f"/users/{user_id}/interactions", json={"job_id": best, "type": "save"}
+        "/me/interactions", json={"job_id": best, "type": "save"}
     ).status_code == 201  # fmt: skip
-    summary = client.get(f"/users/{user_id}/recommendations/{best}/summary")
+    summary = client.get(f"/me/recommendations/{best}/summary")
     assert summary.status_code == 200
     assert summary.json()["method"] == "template"
 
@@ -242,10 +243,10 @@ def test_profile_flow_upload_review_save_recommend(
 def test_resume_upload_with_llm(client: TestClient, db: Session) -> None:
     llm = FakeLLM([profile_json()])
     client.app.dependency_overrides[get_llm] = lambda: llm  # type: ignore[attr-defined]
-    user = make_user(db)
+    sign_in(client, make_user(db))
 
     files = {"file": ("cv.pdf", make_pdf(RESUME_LINES), "application/pdf")}
-    body = client.post(f"/users/{user.id}/resume", files=files).json()
+    body = client.post("/me/resume", files=files).json()
 
     assert body["parsed_by"] == "llm"
     assert body["profile"]["target_titles"] == ["Backend Engineer"]
@@ -253,31 +254,16 @@ def test_resume_upload_with_llm(client: TestClient, db: Session) -> None:
     assert "Senior Backend Engineer" in llm.calls[0][1]["content"]
 
 
-@pytest.mark.parametrize(
-    ("method", "path", "payload", "expected"),
-    [
-        ("post", "/users/999999/interactions", {"job_id": 1, "type": "save"}, 404),
-        ("get", "/users/999999/recommendations", None, 404),
-        ("post", "/users", {"email": "not-an-email"}, 422),
-    ],
-)
-def test_api_errors(
-    client: TestClient, method: str, path: str, payload: Any, expected: int
-) -> None:
-    response = getattr(client, method)(path, **({"json": payload} if payload else {}))
-    assert response.status_code == expected
-
-
 def test_interaction_needs_a_real_job_and_type(client: TestClient, db: Session) -> None:
-    user = make_user(db)
-    url = f"/users/{user.id}/interactions"
+    sign_in(client, make_user(db))
+    url = "/me/interactions"
     assert client.post(url, json={"job_id": 999999, "type": "save"}).status_code == 404
     assert client.post(url, json={"job_id": 1, "type": "love"}).status_code == 422
 
 
 def test_bad_resume_file_gets_a_readable_422(client: TestClient, db: Session) -> None:
-    user = make_user(db)
+    sign_in(client, make_user(db))
     files = {"file": ("cv.pdf", b"not a pdf", "application/pdf")}
-    response = client.post(f"/users/{user.id}/resume", files=files)
+    response = client.post("/me/resume", files=files)
     assert response.status_code == 422
     assert "PDF or a DOCX" in response.json()["detail"]

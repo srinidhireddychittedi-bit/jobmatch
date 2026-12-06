@@ -11,6 +11,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy import text
@@ -18,6 +19,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from jobmatch import __version__
 from jobmatch.api.agent import router as agent_router
+from jobmatch.api.auth import router as auth_router
 from jobmatch.api.deps import DbSession
 from jobmatch.api.middleware import request_id_middleware
 from jobmatch.api.search import router as search_router
@@ -54,6 +56,15 @@ def create_app() -> FastAPI:
 
     app = FastAPI(title="jobmatch", version=__version__, lifespan=lifespan)
     app.middleware("http")(request_id_middleware)
+    # Only the listed origins (the web UI) may call the API from a browser. Tokens travel
+    # in the Authorization header, not cookies, so credentials are not allowed.
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins,
+        allow_methods=["GET", "POST", "PUT", "DELETE"],
+        allow_headers=["Authorization", "Content-Type"],
+    )
+    app.include_router(auth_router)
     app.include_router(search_router)
     app.include_router(users_router)
     app.include_router(agent_router)

@@ -5,6 +5,7 @@ to call, then checks what the loop did with those calls (validation,
 guard, budget, grounding, trace, memory).
 """
 
+import json
 from collections.abc import Iterator
 from typing import Any
 
@@ -27,7 +28,7 @@ from jobmatch.profile.parsing import CandidateProfile
 from jobmatch.profile.store import excluded_keywords, load_profile, save_profile
 from jobmatch.ranking.recommend import recommend
 from jobmatch.search.service import SearchServices
-from tests.factories import NOW, make_source, make_user
+from tests.factories import NOW, make_source, make_user, sign_in
 from tests.fakes import FakeChatLLM, FakeEmbedder, call, unit_vector
 from tests.test_profile import profile_json
 from tests.test_search import add_job
@@ -308,39 +309,89 @@ def client(db: Session) -> Iterator[TestClient]:
 
 
 def test_chat_api_round_trip(client: TestClient, db: Session) -> None:
-    user = make_user(db)
+    sign_in(client, make_user(db))
     llm = FakeChatLLM(["Hello! Upload a resume to get started."])
     client.app.dependency_overrides[get_llm] = lambda: llm  # type: ignore[attr-defined]
 
-    session_id = client.post(f"/users/{user.id}/agent/sessions").json()["id"]
-    reply = client.post(
-        f"/users/{user.id}/agent/sessions/{session_id}/messages", json={"message": "hi"}
-    )
+    session_id = client.post("/me/agent/sessions").json()["id"]
+    reply = client.post(f"/me/agent/sessions/{session_id}/messages", json={"message": "hi"})
     assert reply.status_code == 200
     assert reply.json()["message"].startswith("Hello!")
-    history = client.get(f"/users/{user.id}/agent/sessions/{session_id}/messages").json()
+    history = client.get(f"/me/agent/sessions/{session_id}/messages").json()
     assert [m["role"] for m in history] == ["user", "assistant", "assistant"]
 
 
 def test_chat_api_needs_an_llm(client: TestClient, db: Session) -> None:
-    user = make_user(db)
-    session_id = client.post(f"/users/{user.id}/agent/sessions").json()["id"]
-    reply = client.post(
-        f"/users/{user.id}/agent/sessions/{session_id}/messages", json={"message": "hi"}
-    )
+    sign_in(client, make_user(db))
+    session_id = client.post("/me/agent/sessions").json()["id"]
+    reply = client.post(f"/me/agent/sessions/{session_id}/messages", json={"message": "hi"})
     assert reply.status_code == 503
 
 
 def test_memories_can_be_listed_edited_and_deleted(client: TestClient, db: Session) -> None:
-    user = make_user(db)
-    memory = remember(db, user.id, "preference", "No fintech", embedder(), NOW)
-    base = f"/users/{user.id}/memories"
+    owner = sign_in(client, make_user(db))
+    memory = remember(db, owner.id, "preference", "No fintech", embedder(), NOW)
+    base = "/me/memories"
 
     assert client.get(base).json() == [{"id": memory.id, "kind": "preference",
                                         "content": "No fintech"}]  # fmt: skip
     edited = client.put(f"{base}/{memory.id}", json={"content": "No crypto", "kind": "fact"})
     assert edited.json()["content"] == "No crypto"
+
+    # Another user can neither see, edit nor delete it.
+    sign_in(client, make_user(db))
+    assert client.get(base).json() == []
+    assert client.put(f"{base}/{memory.id}", json={"content": "x y z", "kind": "fact"}
+                      ).status_code == 404  # fmt: skip
+    assert client.delete(f"{base}/{memory.id}").status_code == 404
+
+    sign_in(client, owner)
     assert client.delete(f"{base}/{memory.id}").status_code == 204
     assert client.get(base).json() == []
-    other = make_user(db)
-    assert client.delete(f"/users/{other.id}/memories/{memory.id}").status_code == 404
+
+
+def test_a_conversation_belongs_to_its_user(client: TestClient, db: Session) -> None:
+    sign_in(client, make_user(db))
+    session_id = client.post("/me/agent/sessions").json()["id"]
+    sign_in(client, make_user(db))
+    assert client.get(f"/me/agent/sessions/{session_id}/messages").status_code == 404
+
+
+def sse_events(text: str) -> list[tuple[str, Any]]:
+    """Parse a Server-Sent Events body into (event name, JSON data) pairs."""
+    events = []
+    for block in text.strip().split("\n\n"):
+        fields = dict(line.split(": ", 1) for line in block.splitlines() if ": " in line)
+        if "event" in fields:
+            events.append((fields["event"], json.loads(fields["data"])))
+    return events
+
+
+def test_stream_sends_each_tool_step_then_the_reply(client: TestClient, db: Session) -> None:
+    sign_in(client, make_user(db))
+    source = make_source(db)
+    job = add_job(db, source, embedder(), title="Backend Engineer", description="A role.")
+    llm = FakeChatLLM([[call("get_job", {"job_id": job.id})], [respond("Found it.", [job.id])]])
+    client.app.dependency_overrides[get_llm] = lambda: llm  # type: ignore[attr-defined]
+    session_id = client.post("/me/agent/sessions").json()["id"]
+
+    response = client.post(f"/me/agent/sessions/{session_id}/stream", json={"message": "details"})
+
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/event-stream")
+    events = sse_events(response.text)
+    assert [name for name, _ in events] == ["tool", "reply"]
+    assert events[0][1]["tool"] == "get_job" and events[0][1]["status"] == "ok"
+    assert events[1][1]["message"] == "Found it." and events[1][1]["job_ids"] == [job.id]
+
+
+def test_stream_errors_before_streaming_are_normal_http_errors(
+    client: TestClient, db: Session
+) -> None:
+    sign_in(client, make_user(db))
+    session_id = client.post("/me/agent/sessions").json()["id"]
+    no_llm = client.post(f"/me/agent/sessions/{session_id}/stream", json={"message": "hi"})
+    assert no_llm.status_code == 503
+    assert (
+        client.post("/me/agent/sessions/999999/stream", json={"message": "hi"}).status_code == 404
+    )

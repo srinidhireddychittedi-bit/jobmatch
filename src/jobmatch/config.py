@@ -28,6 +28,15 @@ class Settings(BaseSettings):
 
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
 
+    # Signs login tokens (JWT). Anyone with this value can act as any user, so in
+    # production it must be set to a long random string (`openssl rand -hex 32`);
+    # api/auth.py refuses to issue tokens without it. Local/test use a fixed dev value.
+    jwt_secret: SecretStr = SecretStr("")
+    token_ttl_minutes: int = 12 * 60
+
+    # Browser origins allowed to call the API (the web UI). JSON list in the env var.
+    cors_origins: list[str] = ["http://localhost:3000"]
+
     # SQLAlchemy URL using the psycopg (v3) driver. Used from Phase 1 onwards.
     database_url: str = Field(
         default="postgresql+psycopg://jobmatch:jobmatch@localhost:5432/jobmatch",
