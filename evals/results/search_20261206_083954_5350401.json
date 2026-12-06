@@ -1,0 +1,1110 @@
+{
+  "suite": "search",
+  "generated_at": "2026-12-06T08:39:54+00:00",
+  "commit": "5350401",
+  "n_queries": 30,
+  "n_judged": 542,
+  "n_relevant_pairs": 356,
+  "active_jobs": 1206,
+  "rerank_model": "Xenova/ms-marco-MiniLM-L-6-v2",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "summary": {
+    "fulltext": {
+      "ndcg@10": 0.5835694405612402,
+      "recall@10": 0.4376238086532204,
+      "mrr": 0.7277777777777777,
+      "precision@10": 0.33999999999999997,
+      "median_latency_ms": 6.5,
+      "queries_scored": 30
+    },
+    "vector": {
+      "ndcg@10": 0.7674007129836088,
+      "recall@10": 0.6423951484245602,
+      "mrr": 0.8148148148148148,
+      "precision@10": 0.43333333333333335,
+      "median_latency_ms": 15.0,
+      "queries_scored": 30
+    },
+    "hybrid": {
+      "ndcg@10": 0.766177960036173,
+      "recall@10": 0.6409038156832274,
+      "mrr": 0.837037037037037,
+      "precision@10": 0.43666666666666665,
+      "median_latency_ms": 16.0,
+      "queries_scored": 30
+    },
+    "hybrid_rerank": {
+      "ndcg@10": 0.7581997510968836,
+      "recall@10": 0.645170521199933,
+      "mrr": 0.8413888888888889,
+      "precision@10": 0.4233333333333333,
+      "median_latency_ms": 2816.0,
+      "queries_scored": 30
+    }
+  },
+  "ndcg_by_kind": {
+    "keyword": {
+      "fulltext": 0.8473398497273283,
+      "vector": 0.853910391718738,
+      "hybrid": 0.8968564754459086,
+      "hybrid_rerank": 0.8765555557861856
+    },
+    "mixed": {
+      "fulltext": 0.6159247027436021,
+      "vector": 0.7472417700763339,
+      "hybrid": 0.7737127992847173,
+      "hybrid_rerank": 0.859385851042556
+    },
+    "semantic": {
+      "fulltext": 0.24116073981604474,
+      "vector": 0.6797162528272739,
+      "hybrid": 0.6033358701456548,
+      "hybrid_rerank": 0.5352239055131834
+    }
+  },
+  "ndcg_differences": {
+    "hybrid - fulltext": {
+      "diff": 0.18260851947493287,
+      "ci95": [
+        0.10429681332459398,
+        0.27316476876520185
+      ]
+    },
+    "hybrid - vector": {
+      "diff": -0.0012227529474358326,
+      "ci95": [
+        -0.048334386946323214,
+        0.046183272216013344
+      ]
+    },
+    "hybrid_rerank - hybrid": {
+      "diff": -0.007978208939289329,
+      "ci95": [
+        -0.07681718969079664,
+        0.05733087809128515
+      ]
+    }
+  },
+  "queries": [
+    {
+      "id": "q01",
+      "kind": "keyword",
+      "text": "python software engineer",
+      "n_relevant": 18,
+      "fulltext": {
+        "ndcg@10": 0.8382427136572127,
+        "recall@10": 0.4444444444444444,
+        "mrr": 1.0,
+        "precision@10": 0.3,
+        "latency_ms": 12
+      },
+      "vector": {
+        "ndcg@10": 0.9317456211389833,
+        "recall@10": 0.5555555555555556,
+        "mrr": 1.0,
+        "precision@10": 0.4,
+        "latency_ms": 605
+      },
+      "hybrid": {
+        "ndcg@10": 0.9195100973126372,
+        "recall@10": 0.5,
+        "mrr": 1.0,
+        "precision@10": 0.4,
+        "latency_ms": 16
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.9397418729886021,
+        "recall@10": 0.5,
+        "mrr": 1.0,
+        "precision@10": 0.4,
+        "latency_ms": 2542
+      }
+    },
+    {
+      "id": "q02",
+      "kind": "keyword",
+      "text": "data engineer",
+      "n_relevant": 18,
+      "fulltext": {
+        "ndcg@10": 0.9074250374176303,
+        "recall@10": 0.5555555555555556,
+        "mrr": 1.0,
+        "precision@10": 0.9,
+        "latency_ms": 11
+      },
+      "vector": {
+        "ndcg@10": 0.8926382747840401,
+        "recall@10": 0.5555555555555556,
+        "mrr": 1.0,
+        "precision@10": 0.8,
+        "latency_ms": 13
+      },
+      "hybrid": {
+        "ndcg@10": 0.9537125187088151,
+        "recall@10": 0.5555555555555556,
+        "mrr": 1.0,
+        "precision@10": 0.9,
+        "latency_ms": 16
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.7747424948971201,
+        "recall@10": 0.5555555555555556,
+        "mrr": 1.0,
+        "precision@10": 0.6,
+        "latency_ms": 2618
+      }
+    },
+    {
+      "id": "q03",
+      "kind": "keyword",
+      "text": "machine learning engineer",
+      "n_relevant": 14,
+      "fulltext": {
+        "ndcg@10": 0.8313979503267382,
+        "recall@10": 0.6428571428571429,
+        "mrr": 1.0,
+        "precision@10": 0.6,
+        "latency_ms": 10
+      },
+      "vector": {
+        "ndcg@10": 0.9624217512857338,
+        "recall@10": 0.6428571428571429,
+        "mrr": 1.0,
+        "precision@10": 0.9,
+        "latency_ms": 13
+      },
+      "hybrid": {
+        "ndcg@10": 0.8289230820654326,
+        "recall@10": 0.6428571428571429,
+        "mrr": 1.0,
+        "precision@10": 0.6,
+        "latency_ms": 16
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.8081458083671009,
+        "recall@10": 0.5714285714285714,
+        "mrr": 1.0,
+        "precision@10": 0.6,
+        "latency_ms": 2660
+      }
+    },
+    {
+      "id": "q04",
+      "kind": "keyword",
+      "text": "devops engineer",
+      "n_relevant": 11,
+      "fulltext": {
+        "ndcg@10": 1.0,
+        "recall@10": 0.9090909090909091,
+        "mrr": 1.0,
+        "precision@10": 0.8,
+        "latency_ms": 9
+      },
+      "vector": {
+        "ndcg@10": 0.971581026697421,
+        "recall@10": 0.8181818181818182,
+        "mrr": 1.0,
+        "precision@10": 0.8,
+        "latency_ms": 14
+      },
+      "hybrid": {
+        "ndcg@10": 1.0,
+        "recall@10": 0.9090909090909091,
+        "mrr": 1.0,
+        "precision@10": 0.8,
+        "latency_ms": 15
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.94266088201911,
+        "recall@10": 0.8181818181818182,
+        "mrr": 1.0,
+        "precision@10": 0.8,
+        "latency_ms": 2713
+      }
+    },
+    {
+      "id": "q05",
+      "kind": "keyword",
+      "text": "frontend developer react",
+      "n_relevant": 9,
+      "fulltext": {
+        "ndcg@10": 0.684312825982741,
+        "recall@10": 0.6666666666666666,
+        "mrr": 1.0,
+        "precision@10": 0.3,
+        "latency_ms": 5
+      },
+      "vector": {
+        "ndcg@10": 0.7880956088689509,
+        "recall@10": 0.5555555555555556,
+        "mrr": 1.0,
+        "precision@10": 0.4,
+        "latency_ms": 14
+      },
+      "hybrid": {
+        "ndcg@10": 0.9183188110146866,
+        "recall@10": 0.8888888888888888,
+        "mrr": 1.0,
+        "precision@10": 0.5,
+        "latency_ms": 14
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.7842694670262743,
+        "recall@10": 0.7777777777777778,
+        "mrr": 1.0,
+        "precision@10": 0.4,
+        "latency_ms": 2743
+      }
+    },
+    {
+      "id": "q06",
+      "kind": "keyword",
+      "text": "security engineer",
+      "n_relevant": 12,
+      "fulltext": {
+        "ndcg@10": 0.9928888721954007,
+        "recall@10": 0.8333333333333334,
+        "mrr": 1.0,
+        "precision@10": 0.8,
+        "latency_ms": 9
+      },
+      "vector": {
+        "ndcg@10": 0.8722865501585629,
+        "recall@10": 0.5833333333333334,
+        "mrr": 1.0,
+        "precision@10": 0.7,
+        "latency_ms": 14
+      },
+      "hybrid": {
+        "ndcg@10": 1.0,
+        "recall@10": 0.8333333333333334,
+        "mrr": 1.0,
+        "precision@10": 0.8,
+        "latency_ms": 15
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.9758218323080369,
+        "recall@10": 0.75,
+        "mrr": 1.0,
+        "precision@10": 0.8,
+        "latency_ms": 2747
+      }
+    },
+    {
+      "id": "q07",
+      "kind": "keyword",
+      "text": "product manager",
+      "n_relevant": 15,
+      "fulltext": {
+        "ndcg@10": 0.9510907186004267,
+        "recall@10": 0.6666666666666666,
+        "mrr": 1.0,
+        "precision@10": 0.9,
+        "latency_ms": 11
+      },
+      "vector": {
+        "ndcg@10": 0.8532721558012799,
+        "recall@10": 0.6666666666666666,
+        "mrr": 0.5,
+        "precision@10": 0.9,
+        "latency_ms": 14
+      },
+      "hybrid": {
+        "ndcg@10": 1.0,
+        "recall@10": 0.6666666666666666,
+        "mrr": 1.0,
+        "precision@10": 1.0,
+        "latency_ms": 17
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.9510907186004267,
+        "recall@10": 0.6666666666666666,
+        "mrr": 1.0,
+        "precision@10": 0.9,
+        "latency_ms": 2766
+      }
+    },
+    {
+      "id": "q08",
+      "kind": "keyword",
+      "text": "customer success manager",
+      "n_relevant": 15,
+      "fulltext": {
+        "ndcg@10": 1.0,
+        "recall@10": 0.6666666666666666,
+        "mrr": 1.0,
+        "precision@10": 1.0,
+        "latency_ms": 10
+      },
+      "vector": {
+        "ndcg@10": 1.0,
+        "recall@10": 0.6666666666666666,
+        "mrr": 1.0,
+        "precision@10": 1.0,
+        "latency_ms": 14
+      },
+      "hybrid": {
+        "ndcg@10": 1.0,
+        "recall@10": 0.6666666666666666,
+        "mrr": 1.0,
+        "precision@10": 1.0,
+        "latency_ms": 16
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 1.0,
+        "recall@10": 0.6666666666666666,
+        "mrr": 1.0,
+        "precision@10": 1.0,
+        "latency_ms": 2774
+      }
+    },
+    {
+      "id": "q09",
+      "kind": "keyword",
+      "text": "sales development representative",
+      "n_relevant": 8,
+      "fulltext": {
+        "ndcg@10": 0.8374086190789984,
+        "recall@10": 0.625,
+        "mrr": 1.0,
+        "precision@10": 0.5,
+        "latency_ms": 9
+      },
+      "vector": {
+        "ndcg@10": 0.8374086190789984,
+        "recall@10": 0.625,
+        "mrr": 1.0,
+        "precision@10": 0.5,
+        "latency_ms": 13
+      },
+      "hybrid": {
+        "ndcg@10": 0.911805220578085,
+        "recall@10": 0.75,
+        "mrr": 1.0,
+        "precision@10": 0.6,
+        "latency_ms": 15
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.9931696351693234,
+        "recall@10": 1.0,
+        "mrr": 1.0,
+        "precision@10": 0.6,
+        "latency_ms": 2774
+      }
+    },
+    {
+      "id": "q10",
+      "kind": "keyword",
+      "text": "ux designer",
+      "n_relevant": 10,
+      "fulltext": {
+        "ndcg@10": 0.5696548408896368,
+        "recall@10": 0.4,
+        "mrr": 1.0,
+        "precision@10": 0.1,
+        "latency_ms": 6
+      },
+      "vector": {
+        "ndcg@10": 0.758607217829999,
+        "recall@10": 0.6,
+        "mrr": 1.0,
+        "precision@10": 0.2,
+        "latency_ms": 15
+      },
+      "hybrid": {
+        "ndcg@10": 0.7517395057051635,
+        "recall@10": 0.8,
+        "mrr": 1.0,
+        "precision@10": 0.1,
+        "latency_ms": 16
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.7336086259542746,
+        "recall@10": 0.4,
+        "mrr": 1.0,
+        "precision@10": 0.2,
+        "latency_ms": 2800
+      }
+    },
+    {
+      "id": "q11",
+      "kind": "keyword",
+      "text": "data analyst sql",
+      "n_relevant": 10,
+      "fulltext": {
+        "ndcg@10": 0.5556566185791553,
+        "recall@10": 0.2,
+        "mrr": 1.0,
+        "precision@10": 0.2,
+        "latency_ms": 6
+      },
+      "vector": {
+        "ndcg@10": 0.6252595291036069,
+        "recall@10": 0.8,
+        "mrr": 0.5,
+        "precision@10": 0.2,
+        "latency_ms": 15
+      },
+      "hybrid": {
+        "ndcg@10": 0.510969233659355,
+        "recall@10": 0.3,
+        "mrr": 1.0,
+        "precision@10": 0.2,
+        "latency_ms": 16
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.7740596962848665,
+        "recall@10": 0.7,
+        "mrr": 1.0,
+        "precision@10": 0.3,
+        "latency_ms": 2796
+      }
+    },
+    {
+      "id": "q12",
+      "kind": "keyword",
+      "text": "recruiter",
+      "n_relevant": 17,
+      "fulltext": {
+        "ndcg@10": 1.0,
+        "recall@10": 0.5882352941176471,
+        "mrr": 1.0,
+        "precision@10": 0.6,
+        "latency_ms": 11
+      },
+      "vector": {
+        "ndcg@10": 0.7536083458772792,
+        "recall@10": 0.5882352941176471,
+        "mrr": 1.0,
+        "precision@10": 0.3,
+        "latency_ms": 15
+      },
+      "hybrid": {
+        "ndcg@10": 0.9672992363067292,
+        "recall@10": 0.5882352941176471,
+        "mrr": 1.0,
+        "precision@10": 0.6,
+        "latency_ms": 17
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.841355635819092,
+        "recall@10": 0.5882352941176471,
+        "mrr": 1.0,
+        "precision@10": 0.4,
+        "latency_ms": 2798
+      }
+    },
+    {
+      "id": "q13",
+      "kind": "semantic",
+      "text": "someone to build server-side APIs and databases",
+      "n_relevant": 9,
+      "fulltext": {
+        "ndcg@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "precision@10": 0.0,
+        "latency_ms": 2
+      },
+      "vector": {
+        "ndcg@10": 0.9608596199038866,
+        "recall@10": 0.8888888888888888,
+        "mrr": 1.0,
+        "precision@10": 0.3,
+        "latency_ms": 16
+      },
+      "hybrid": {
+        "ndcg@10": 0.9608596199038866,
+        "recall@10": 0.8888888888888888,
+        "mrr": 1.0,
+        "precision@10": 0.3,
+        "latency_ms": 16
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.5384554764463725,
+        "recall@10": 0.7777777777777778,
+        "mrr": 0.5,
+        "precision@10": 0.1,
+        "latency_ms": 2800
+      }
+    },
+    {
+      "id": "q14",
+      "kind": "semantic",
+      "text": "work with large language models and AI products",
+      "n_relevant": 14,
+      "fulltext": {
+        "ndcg@10": 0.5153521529268663,
+        "recall@10": 0.2857142857142857,
+        "mrr": 1.0,
+        "precision@10": 0.3,
+        "latency_ms": 8
+      },
+      "vector": {
+        "ndcg@10": 0.8769100324446248,
+        "recall@10": 0.7142857142857143,
+        "mrr": 1.0,
+        "precision@10": 0.6,
+        "latency_ms": 15
+      },
+      "hybrid": {
+        "ndcg@10": 0.5778634524213871,
+        "recall@10": 0.35714285714285715,
+        "mrr": 1.0,
+        "precision@10": 0.3,
+        "latency_ms": 16
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.5668944276025111,
+        "recall@10": 0.42857142857142855,
+        "mrr": 1.0,
+        "precision@10": 0.3,
+        "latency_ms": 2817
+      }
+    },
+    {
+      "id": "q15",
+      "kind": "semantic",
+      "text": "keep cloud infrastructure reliable and automate deployments",
+      "n_relevant": 9,
+      "fulltext": {
+        "ndcg@10": 0.1330432278048245,
+        "recall@10": 0.1111111111111111,
+        "mrr": 0.0,
+        "precision@10": 0.0,
+        "latency_ms": 4
+      },
+      "vector": {
+        "ndcg@10": 0.564510397416855,
+        "recall@10": 0.4444444444444444,
+        "mrr": 1.0,
+        "precision@10": 0.1,
+        "latency_ms": 16
+      },
+      "hybrid": {
+        "ndcg@10": 0.43633416676441306,
+        "recall@10": 0.3333333333333333,
+        "mrr": 0.5,
+        "precision@10": 0.1,
+        "latency_ms": 17
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.63075229142926,
+        "recall@10": 0.6666666666666666,
+        "mrr": 1.0,
+        "precision@10": 0.1,
+        "latency_ms": 2814
+      }
+    },
+    {
+      "id": "q16",
+      "kind": "semantic",
+      "text": "turn business data into dashboards and insights",
+      "n_relevant": 8,
+      "fulltext": {
+        "ndcg@10": 0.10597690670105499,
+        "recall@10": 0.125,
+        "mrr": 0.0,
+        "precision@10": 0.0,
+        "latency_ms": 3
+      },
+      "vector": {
+        "ndcg@10": 0.4642547189435015,
+        "recall@10": 0.625,
+        "mrr": 0.0,
+        "precision@10": 0.0,
+        "latency_ms": 17
+      },
+      "hybrid": {
+        "ndcg@10": 0.3712803722578499,
+        "recall@10": 0.625,
+        "mrr": 0.0,
+        "precision@10": 0.0,
+        "latency_ms": 17
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.6822256688784487,
+        "recall@10": 0.375,
+        "mrr": 1.0,
+        "precision@10": 0.1,
+        "latency_ms": 2828
+      }
+    },
+    {
+      "id": "q17",
+      "kind": "semantic",
+      "text": "help customers get value from our software after they buy",
+      "n_relevant": 9,
+      "fulltext": {
+        "ndcg@10": 0.09850845637681056,
+        "recall@10": 0.1111111111111111,
+        "mrr": 0.0,
+        "precision@10": 0.0,
+        "latency_ms": 4
+      },
+      "vector": {
+        "ndcg@10": 0.6765339917669737,
+        "recall@10": 0.6666666666666666,
+        "mrr": 1.0,
+        "precision@10": 0.4,
+        "latency_ms": 17
+      },
+      "hybrid": {
+        "ndcg@10": 0.5086064229729413,
+        "recall@10": 0.5555555555555556,
+        "mrr": 0.5,
+        "precision@10": 0.3,
+        "latency_ms": 17
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.2519179172285694,
+        "recall@10": 0.4444444444444444,
+        "mrr": 0.25,
+        "precision@10": 0.1,
+        "latency_ms": 2815
+      }
+    },
+    {
+      "id": "q18",
+      "kind": "semantic",
+      "text": "design interfaces and user research for a mobile app",
+      "n_relevant": 4,
+      "fulltext": {
+        "ndcg@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "precision@10": 0.0,
+        "latency_ms": 3
+      },
+      "vector": {
+        "ndcg@10": 0.3187461290009627,
+        "recall@10": 0.5,
+        "mrr": 0.3333333333333333,
+        "precision@10": 0.1,
+        "latency_ms": 16
+      },
+      "hybrid": {
+        "ndcg@10": 0.27910578650770795,
+        "recall@10": 0.5,
+        "mrr": 0.25,
+        "precision@10": 0.1,
+        "latency_ms": 17
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.4114419064071133,
+        "recall@10": 0.75,
+        "mrr": 0.2,
+        "precision@10": 0.2,
+        "latency_ms": 2824
+      }
+    },
+    {
+      "id": "q19",
+      "kind": "semantic",
+      "text": "protect company systems from hackers",
+      "n_relevant": 8,
+      "fulltext": {
+        "ndcg@10": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "precision@10": 0.0,
+        "latency_ms": 1
+      },
+      "vector": {
+        "ndcg@10": 0.8156480268069477,
+        "recall@10": 0.625,
+        "mrr": 1.0,
+        "precision@10": 0.4,
+        "latency_ms": 17
+      },
+      "hybrid": {
+        "ndcg@10": 0.8156480268069477,
+        "recall@10": 0.625,
+        "mrr": 1.0,
+        "precision@10": 0.4,
+        "latency_ms": 15
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.24862353901651002,
+        "recall@10": 0.625,
+        "mrr": 0.125,
+        "precision@10": 0.1,
+        "latency_ms": 2820
+      }
+    },
+    {
+      "id": "q20",
+      "kind": "semantic",
+      "text": "write marketing content and run social media",
+      "n_relevant": 18,
+      "fulltext": {
+        "ndcg@10": 0.37642513073830514,
+        "recall@10": 0.16666666666666666,
+        "mrr": 1.0,
+        "precision@10": 0.2,
+        "latency_ms": 3
+      },
+      "vector": {
+        "ndcg@10": 0.6909039756611974,
+        "recall@10": 0.5555555555555556,
+        "mrr": 0.5,
+        "precision@10": 0.6,
+        "latency_ms": 17
+      },
+      "hybrid": {
+        "ndcg@10": 0.7490360318138383,
+        "recall@10": 0.5555555555555556,
+        "mrr": 1.0,
+        "precision@10": 0.6,
+        "latency_ms": 16
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.8314393152098818,
+        "recall@10": 0.5555555555555556,
+        "mrr": 1.0,
+        "precision@10": 0.7,
+        "latency_ms": 2824
+      }
+    },
+    {
+      "id": "q21",
+      "kind": "semantic",
+      "text": "lead an engineering team",
+      "n_relevant": 16,
+      "fulltext": {
+        "ndcg@10": 0.6264778489826763,
+        "recall@10": 0.5625,
+        "mrr": 1.0,
+        "precision@10": 0.4,
+        "latency_ms": 10
+      },
+      "vector": {
+        "ndcg@10": 0.7128166448343438,
+        "recall@10": 0.5,
+        "mrr": 1.0,
+        "precision@10": 0.5,
+        "latency_ms": 14
+      },
+      "hybrid": {
+        "ndcg@10": 0.608556699395591,
+        "recall@10": 0.5625,
+        "mrr": 1.0,
+        "precision@10": 0.4,
+        "latency_ms": 18
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.6346648382832583,
+        "recall@10": 0.5625,
+        "mrr": 1.0,
+        "precision@10": 0.4,
+        "latency_ms": 2824
+      }
+    },
+    {
+      "id": "q22",
+      "kind": "semantic",
+      "text": "entry level role for a recent graduate in tech",
+      "n_relevant": 6,
+      "fulltext": {
+        "ndcg@10": 0.5558236746299094,
+        "recall@10": 0.8333333333333334,
+        "mrr": 0.0,
+        "precision@10": 0.0,
+        "latency_ms": 3
+      },
+      "vector": {
+        "ndcg@10": 0.715978991493445,
+        "recall@10": 1.0,
+        "mrr": 0.1111111111111111,
+        "precision@10": 0.1,
+        "latency_ms": 18
+      },
+      "hybrid": {
+        "ndcg@10": 0.7260681226119852,
+        "recall@10": 1.0,
+        "mrr": 0.1111111111111111,
+        "precision@10": 0.1,
+        "latency_ms": 16
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.5558236746299094,
+        "recall@10": 0.8333333333333334,
+        "mrr": 0.0,
+        "precision@10": 0.0,
+        "latency_ms": 2822
+      }
+    },
+    {
+      "id": "q23",
+      "kind": "mixed",
+      "text": "Softwareentwickler",
+      "n_relevant": 13,
+      "fulltext": {
+        "ndcg@10": 0.5731956598645395,
+        "recall@10": 0.23076923076923078,
+        "mrr": 1.0,
+        "precision@10": 0.3,
+        "latency_ms": 3
+      },
+      "vector": {
+        "ndcg@10": 0.8264047804866534,
+        "recall@10": 0.6923076923076923,
+        "mrr": 1.0,
+        "precision@10": 0.4,
+        "latency_ms": 15
+      },
+      "hybrid": {
+        "ndcg@10": 0.9006071112945669,
+        "recall@10": 0.6923076923076923,
+        "mrr": 1.0,
+        "precision@10": 0.5,
+        "latency_ms": 15
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.9871983103990514,
+        "recall@10": 0.7692307692307693,
+        "mrr": 1.0,
+        "precision@10": 0.6,
+        "latency_ms": 2831
+      }
+    },
+    {
+      "id": "q24",
+      "kind": "mixed",
+      "text": "full stack developer typescript node",
+      "n_relevant": 11,
+      "fulltext": {
+        "ndcg@10": 0.2873431773791807,
+        "recall@10": 0.09090909090909091,
+        "mrr": 1.0,
+        "precision@10": 0.1,
+        "latency_ms": 3
+      },
+      "vector": {
+        "ndcg@10": 0.8205098096760828,
+        "recall@10": 0.7272727272727273,
+        "mrr": 1.0,
+        "precision@10": 0.4,
+        "latency_ms": 16
+      },
+      "hybrid": {
+        "ndcg@10": 0.7286283231380343,
+        "recall@10": 0.6363636363636364,
+        "mrr": 1.0,
+        "precision@10": 0.4,
+        "latency_ms": 16
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.9510519672202283,
+        "recall@10": 0.8181818181818182,
+        "mrr": 1.0,
+        "precision@10": 0.5,
+        "latency_ms": 2828
+      }
+    },
+    {
+      "id": "q25",
+      "kind": "mixed",
+      "text": "backend engineer golang or rust",
+      "n_relevant": 16,
+      "fulltext": {
+        "ndcg@10": 0.6735494973713342,
+        "recall@10": 0.5625,
+        "mrr": 1.0,
+        "precision@10": 0.3,
+        "latency_ms": 5
+      },
+      "vector": {
+        "ndcg@10": 0.7810316075124856,
+        "recall@10": 0.5,
+        "mrr": 1.0,
+        "precision@10": 0.5,
+        "latency_ms": 15
+      },
+      "hybrid": {
+        "ndcg@10": 0.7191484221359058,
+        "recall@10": 0.5,
+        "mrr": 1.0,
+        "precision@10": 0.4,
+        "latency_ms": 16
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.8320917625114214,
+        "recall@10": 0.5625,
+        "mrr": 1.0,
+        "precision@10": 0.6,
+        "latency_ms": 2832
+      }
+    },
+    {
+      "id": "q26",
+      "kind": "mixed",
+      "text": "finance accountant",
+      "n_relevant": 15,
+      "fulltext": {
+        "ndcg@10": 0.6741033693362639,
+        "recall@10": 0.5333333333333333,
+        "mrr": 0.3333333333333333,
+        "precision@10": 0.5,
+        "latency_ms": 9
+      },
+      "vector": {
+        "ndcg@10": 0.6346118496662397,
+        "recall@10": 0.5333333333333333,
+        "mrr": 1.0,
+        "precision@10": 0.3,
+        "latency_ms": 15
+      },
+      "hybrid": {
+        "ndcg@10": 0.7341037882371323,
+        "recall@10": 0.6666666666666666,
+        "mrr": 0.5,
+        "precision@10": 0.5,
+        "latency_ms": 16
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.8586414520296746,
+        "recall@10": 0.6666666666666666,
+        "mrr": 1.0,
+        "precision@10": 0.5,
+        "latency_ms": 2829
+      }
+    },
+    {
+      "id": "q27",
+      "kind": "mixed",
+      "text": "technical support engineer",
+      "n_relevant": 10,
+      "fulltext": {
+        "ndcg@10": 0.8746721277810899,
+        "recall@10": 0.9,
+        "mrr": 1.0,
+        "precision@10": 0.6,
+        "latency_ms": 11
+      },
+      "vector": {
+        "ndcg@10": 0.9263040440565319,
+        "recall@10": 0.8,
+        "mrr": 1.0,
+        "precision@10": 0.6,
+        "latency_ms": 15
+      },
+      "hybrid": {
+        "ndcg@10": 0.9406214475165486,
+        "recall@10": 0.8,
+        "mrr": 1.0,
+        "precision@10": 0.6,
+        "latency_ms": 17
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.9028066817223412,
+        "recall@10": 0.7,
+        "mrr": 1.0,
+        "precision@10": 0.6,
+        "latency_ms": 2834
+      }
+    },
+    {
+      "id": "q28",
+      "kind": "mixed",
+      "text": "kubernetes platform engineer",
+      "n_relevant": 13,
+      "fulltext": {
+        "ndcg@10": 0.6525544502029528,
+        "recall@10": 0.5384615384615384,
+        "mrr": 0.5,
+        "precision@10": 0.3,
+        "latency_ms": 9
+      },
+      "vector": {
+        "ndcg@10": 0.6197368006363513,
+        "recall@10": 0.5384615384615384,
+        "mrr": 0.5,
+        "precision@10": 0.3,
+        "latency_ms": 16
+      },
+      "hybrid": {
+        "ndcg@10": 0.9298894888213587,
+        "recall@10": 0.6153846153846154,
+        "mrr": 1.0,
+        "precision@10": 0.4,
+        "latency_ms": 17
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.7742456255718401,
+        "recall@10": 0.46153846153846156,
+        "mrr": 1.0,
+        "precision@10": 0.4,
+        "latency_ms": 2841
+      }
+    },
+    {
+      "id": "q29",
+      "kind": "mixed",
+      "text": "computer vision researcher",
+      "n_relevant": 11,
+      "fulltext": {
+        "ndcg@10": 0.561009943057333,
+        "recall@10": 0.5454545454545454,
+        "mrr": 1.0,
+        "precision@10": 0.1,
+        "latency_ms": 7
+      },
+      "vector": {
+        "ndcg@10": 0.8727809433935759,
+        "recall@10": 0.6363636363636364,
+        "mrr": 1.0,
+        "precision@10": 0.3,
+        "latency_ms": 14
+      },
+      "hybrid": {
+        "ndcg@10": 0.6024320250092653,
+        "recall@10": 0.5454545454545454,
+        "mrr": 1.0,
+        "precision@10": 0.1,
+        "latency_ms": 15
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.7749166665119106,
+        "recall@10": 0.36363636363636365,
+        "mrr": 1.0,
+        "precision@10": 0.3,
+        "latency_ms": 2831
+      }
+    },
+    {
+      "id": "q30",
+      "kind": "mixed",
+      "text": "project manager construction",
+      "n_relevant": 9,
+      "fulltext": {
+        "ndcg@10": 0.630969396956123,
+        "recall@10": 0.3333333333333333,
+        "mrr": 1.0,
+        "precision@10": 0.1,
+        "latency_ms": 5
+      },
+      "vector": {
+        "ndcg@10": 0.4965543251827504,
+        "recall@10": 0.6666666666666666,
+        "mrr": 0.0,
+        "precision@10": 0.0,
+        "latency_ms": 15
+      },
+      "hybrid": {
+        "ndcg@10": 0.6342717881249257,
+        "recall@10": 0.6666666666666666,
+        "mrr": 0.25,
+        "precision@10": 0.1,
+        "latency_ms": 15
+      },
+      "hybrid_rerank": {
+        "ndcg@10": 0.7941343423739804,
+        "recall@10": 1.0,
+        "mrr": 0.16666666666666666,
+        "precision@10": 0.1,
+        "latency_ms": 2839
+      }
+    }
+  ]
+}
