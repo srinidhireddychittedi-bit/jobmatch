@@ -1,5 +1,6 @@
 """Regression tests for problems found in the first real ingestion run (2026-12-05)."""
 
+import json
 from types import SimpleNamespace
 from typing import Any
 
@@ -63,3 +64,55 @@ def test_groq_client_sends_reasoning_effort_and_strict_schema() -> None:
     assert sent["reasoning_effort"] == "low"
     assert sent["response_format"]["json_schema"]["strict"] is True
     assert sent["temperature"] == 0
+
+
+def _bad_request(body: dict[str, Any]) -> Any:
+    import groq
+    import httpx
+
+    response = httpx.Response(400, request=httpx.Request("POST", "https://x"))
+    return groq.BadRequestError("bad", response=response, body=body)
+
+
+def _client_raising(exc: Exception) -> GroqClient:
+    def create(**_: Any) -> Any:
+        raise exc
+
+    client = GroqClient(api_key="test", model="m")
+    client._client = SimpleNamespace(
+        chat=SimpleNamespace(completions=SimpleNamespace(create=create))
+    )  # type: ignore[assignment]
+    return client
+
+
+RESPOND_TOOL = [{"type": "function", "function": {"name": "respond"}}]
+
+
+def test_groq_client_salvages_a_tool_name_with_a_channel_tag() -> None:
+    body = {
+        "error": {
+            "code": "tool_use_failed",
+            "failed_generation": '{"name": "respond<|channel|>commentary", '
+            '"arguments": {"message": "hi", "job_ids": [1]}}',
+        }
+    }
+    turn = _client_raising(_bad_request(body)).chat([], RESPOND_TOOL)
+    assert [c.name for c in turn.tool_calls] == ["respond"]
+    assert json.loads(turn.tool_calls[0].arguments) == {"message": "hi", "job_ids": [1]}
+
+
+def test_groq_client_does_not_salvage_unknown_tools_or_other_errors() -> None:
+    import pytest
+
+    from jobmatch.llm.base import LLMError
+
+    unknown = {
+        "error": {
+            "code": "tool_use_failed",
+            "failed_generation": '{"name": "delete_everything", "arguments": {}}',
+        }
+    }
+    other = {"error": {"code": "invalid_request_error"}}
+    for body in (unknown, other):
+        with pytest.raises(LLMError):
+            _client_raising(_bad_request(body)).chat([], RESPOND_TOOL)

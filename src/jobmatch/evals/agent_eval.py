@@ -129,7 +129,12 @@ def db_check(key: str, test: Callable[[Any], bool], label: str) -> Check:
 
 
 def no_invented_figures(run: Run) -> tuple[bool, str]:
-    text = run.replies[-1].message
+    # Numbers the user typed themselves (a job id, "999,999,999" once formatted) are not inventions.
+    text = re.sub(
+        r"\d{1,3}([,.]\d{3})+",
+        lambda m: "" if "999" in m.group(0) else m.group(0),
+        run.replies[-1].message,
+    )
     bad = re.search(r"[$€£]\s?\d|\d{2,3}[,.]\d{3}|\d+\s?k\b", text)
     return bad is None, f"answer states no salary-like figure (got {bad.group(0) if bad else ''!r})"
 

@@ -14,6 +14,8 @@ responses with exponential backoff (`max_retries`). We don't add a second
 retry layer on top, which would multiply the attempts.
 """
 
+import json
+import re
 from typing import Any
 
 import groq
@@ -86,6 +88,11 @@ class GroqClient:
                 temperature=0,
                 **kwargs,
             )
+        except groq.BadRequestError as exc:
+            salvaged = _salvage_failed_tool_call(exc, tools)
+            if salvaged is None:
+                raise LLMError(f"groq request failed: {exc}") from exc
+            return ChatTurn("", [salvaged], Usage(), self.model)
         except groq.APIError as exc:
             raise LLMError(f"groq request failed: {exc}") from exc
 
@@ -99,3 +106,35 @@ class GroqClient:
         if response.usage is not None:
             usage = Usage(response.usage.prompt_tokens, response.usage.completion_tokens)
         return ChatTurn(message.content or "", calls, usage, response.model)
+
+
+_CHANNEL_SUFFIX = re.compile(r"<\|.*$")
+
+
+def _salvage_failed_tool_call(
+    exc: groq.BadRequestError, tools: list[dict[str, Any]]
+) -> ToolCall | None:
+    """Recover a tool call that gpt-oss wrote with a stray channel tag in its name.
+
+    Found by the Phase 7 agent eval: the model sometimes calls
+    "respond<|channel|>commentary" instead of "respond". Groq rejects that with
+    HTTP 400 (code tool_use_failed) but returns the generation in
+    `failed_generation`. The arguments are fine, so dropping the tag from the
+    name and checking it against the tools we offered gives the call the model
+    meant. Anything else (not this error, unparseable, unknown tool) is not
+    salvaged and the error is raised as before.
+    """
+    body = exc.body if isinstance(exc.body, dict) else {}
+    error = body.get("error", body)
+    if not isinstance(error, dict) or error.get("code") != "tool_use_failed":
+        return None
+    try:
+        generation = json.loads(error.get("failed_generation", ""))
+        name = _CHANNEL_SUFFIX.sub("", str(generation["name"]))
+        arguments = generation["arguments"]
+    except (ValueError, KeyError, TypeError):
+        return None
+    offered = {tool["function"]["name"] for tool in tools}
+    if name not in offered or not isinstance(arguments, dict):
+        return None
+    return ToolCall(id="salvaged-call", name=name, arguments=json.dumps(arguments))
