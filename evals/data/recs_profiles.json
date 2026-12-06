@@ -1,0 +1,356 @@
+{
+ "backend": {
+  "headline": "Backend engineer, 6 years of Python and APIs",
+  "current_title": "Backend Engineer",
+  "past_titles": [],
+  "target_titles": [
+   "Backend Engineer",
+   "Software Engineer"
+  ],
+  "seniority": "senior",
+  "years_experience": 6,
+  "skills": [
+   {
+    "name": "python",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "postgresql",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "sql",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "docker",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "aws",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "rest api",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "fastapi",
+    "level": null,
+    "years": null
+   }
+  ],
+  "education": [],
+  "locations": [],
+  "remote_preference": null,
+  "salary_floor": null,
+  "salary_currency": null
+ },
+ "data_ml": {
+  "headline": "Machine learning engineer, 4 years building NLP models",
+  "current_title": "Machine Learning Engineer",
+  "past_titles": [],
+  "target_titles": [
+   "Machine Learning Engineer",
+   "Data Scientist"
+  ],
+  "seniority": "mid",
+  "years_experience": 4,
+  "skills": [
+   {
+    "name": "python",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "pytorch",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "machine learning",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "sql",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "nlp",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "docker",
+    "level": null,
+    "years": null
+   }
+  ],
+  "education": [],
+  "locations": [],
+  "remote_preference": null,
+  "salary_floor": null,
+  "salary_currency": null
+ },
+ "devops": {
+  "headline": "DevOps engineer, 5 years running Kubernetes on AWS",
+  "current_title": "DevOps Engineer",
+  "past_titles": [],
+  "target_titles": [
+   "DevOps Engineer",
+   "Platform Engineer",
+   "Site Reliability Engineer"
+  ],
+  "seniority": "senior",
+  "years_experience": 5,
+  "skills": [
+   {
+    "name": "kubernetes",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "terraform",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "aws",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "docker",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "linux",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "python",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "ci/cd",
+    "level": null,
+    "years": null
+   }
+  ],
+  "education": [],
+  "locations": [],
+  "remote_preference": null,
+  "salary_floor": null,
+  "salary_currency": null
+ },
+ "frontend": {
+  "headline": "Frontend developer, 3 years of React and TypeScript",
+  "current_title": "Frontend Developer",
+  "past_titles": [],
+  "target_titles": [
+   "Frontend Engineer",
+   "Frontend Developer"
+  ],
+  "seniority": "mid",
+  "years_experience": 3,
+  "skills": [
+   {
+    "name": "react",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "typescript",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "javascript",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "css",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "html",
+    "level": null,
+    "years": null
+   }
+  ],
+  "education": [],
+  "locations": [],
+  "remote_preference": null,
+  "salary_floor": null,
+  "salary_currency": null
+ },
+ "product": {
+  "headline": "Product manager, 5 years in B2B SaaS",
+  "current_title": "Product Manager",
+  "past_titles": [],
+  "target_titles": [
+   "Product Manager",
+   "Senior Product Manager"
+  ],
+  "seniority": "senior",
+  "years_experience": 5,
+  "skills": [
+   {
+    "name": "product management",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "roadmapping",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "sql",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "user research",
+    "level": null,
+    "years": null
+   }
+  ],
+  "education": [],
+  "locations": [],
+  "remote_preference": null,
+  "salary_floor": null,
+  "salary_currency": null
+ },
+ "customer_success": {
+  "headline": "Customer success manager, 4 years in SaaS onboarding and renewals",
+  "current_title": "Customer Success Manager",
+  "past_titles": [],
+  "target_titles": [
+   "Customer Success Manager"
+  ],
+  "seniority": "mid",
+  "years_experience": 4,
+  "skills": [
+   {
+    "name": "customer success",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "onboarding",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "salesforce",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "account management",
+    "level": null,
+    "years": null
+   }
+  ],
+  "education": [],
+  "locations": [],
+  "remote_preference": null,
+  "salary_floor": null,
+  "salary_currency": null
+ },
+ "designer": {
+  "headline": "Product designer, 5 years in UX research and interface design",
+  "current_title": "Product Designer",
+  "past_titles": [],
+  "target_titles": [
+   "Product Designer",
+   "UX Designer"
+  ],
+  "seniority": "senior",
+  "years_experience": 5,
+  "skills": [
+   {
+    "name": "figma",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "user research",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "ux design",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "prototyping",
+    "level": null,
+    "years": null
+   }
+  ],
+  "education": [],
+  "locations": [],
+  "remote_preference": null,
+  "salary_floor": null,
+  "salary_currency": null
+ },
+ "security": {
+  "headline": "Security engineer, 4 years in application security and incident response",
+  "current_title": "Security Engineer",
+  "past_titles": [],
+  "target_titles": [
+   "Security Engineer",
+   "Application Security Engineer"
+  ],
+  "seniority": "mid",
+  "years_experience": 4,
+  "skills": [
+   {
+    "name": "application security",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "penetration testing",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "python",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "aws",
+    "level": null,
+    "years": null
+   },
+   {
+    "name": "incident response",
+    "level": null,
+    "years": null
+   }
+  ],
+  "education": [],
+  "locations": [],
+  "remote_preference": null,
+  "salary_floor": null,
+  "salary_currency": null
+ }
+}
