@@ -6,7 +6,7 @@ personalised recommendations with explanations, and offers a career-assistant
 agent that uses tools and remembers your preferences. Every quality claim is
 backed by an evaluation run saved in `evals/results/`.
 
-> Status: **Phase 6 (auth and streaming API done; web UI in progress)**. Features from Phase 7 on are planned, not built yet.
+> Status: **Phase 6 (auth, streaming API and web UI)**. Features from Phase 7 on are planned, not built yet.
 
 ## Skills shown
 
@@ -23,7 +23,7 @@ How each part of the project maps to the target job description.
 | Retrieval, ranking, personalisation | Recommender: 3 candidate generators (profile vector, skill-overlap SQL, saved-jobs centroid), transparent weighted scoring, per-user weight learning from saves/dismisses, per-company diversity cap, data-computed skill gaps ([docs/recommendations.md](docs/recommendations.md)) | 4 | done |
 | LLM structured outputs | Resume (PDF/DOCX) → validated `CandidateProfile`, reviewed by the user before saving; LLM-phrased explanations checked against the facts | 4 | done |
 | LLM agents with tools and memory | Career-assistant agent: hand-written tool-calling loop over 9 tools, Pydantic-validated arguments, per-turn tool budget, deterministic prompt-injection gate on write tools, long-term memory with embeddings, rolling conversation summary, full stored trace ([docs/agent.md](docs/agent.md)) | 5 | done |
-| APIs, end-to-end product | REST API with auth, streaming chat, UI | 6 | planned |
+| APIs, end-to-end product | REST API with Argon2 + JWT auth ([docs/auth.md](docs/auth.md)), server-sent-event chat stream, Next.js UI with job cards and a visible tool trace ([docs/web.md](docs/web.md)) | 6 | done |
 | Evaluating and improving LLM output quality | Eval suites for search, recs, extraction and the agent | 7 | planned |
 | Docker and cloud deploys, reliability | Docker image, cloud deploy, metrics, retries, fallbacks | 8 | planned |
 | A live side project used by real people | Public deployment | 8 | planned |
@@ -73,7 +73,7 @@ curl -s localhost:8000/me/agent/sessions/1/messages -H "Authorization: Bearer $T
   -d '{"message": "Find remote backend jobs and never show me fintech"}'
 ```
 
-API docs (OpenAPI) at http://localhost:8000/docs.
+API docs (OpenAPI) at http://localhost:8000/docs. The web UI is in `web/` (see docs/web.md).
 
 Or run everything in Docker: `docker compose up --build`.
 
@@ -99,6 +99,7 @@ src/jobmatch/
   profile/   resume text, CandidateProfile parsing  (Phase 4)
   ranking/   recommendations and personalisation    (Phase 4)
   agent/     career-assistant agent                 (Phase 5)
+web/         Next.js UI                             (Phase 6)
   llm/       LLM and embedding interfaces
   evals/     evaluation suites                      (Phase 7)
 tests/       unit and integration tests (no real LLM calls)
