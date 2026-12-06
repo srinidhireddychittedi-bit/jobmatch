@@ -34,6 +34,26 @@ class LLMResponse:
     model: str
 
 
+@dataclass
+class ToolCall:
+    """One function call the model asked for. `arguments` is the raw JSON
+    string the model wrote: it is validated by the caller, never trusted."""
+
+    id: str
+    name: str
+    arguments: str
+
+
+@dataclass
+class ChatTurn:
+    """One model reply in a tool-using conversation: text, tool calls, or both."""
+
+    content: str
+    tool_calls: list[ToolCall]
+    usage: Usage
+    model: str
+
+
 class LLMError(Exception):
     """The provider failed (network, rate limit, server error) after its own retries."""
 
@@ -54,5 +74,14 @@ class LLMClient(Protocol):
         that JSON Schema. Callers must still validate the result (see
         structured.py): constrained decoding is not a guarantee on every
         provider or model.
+        """
+        ...
+
+    def chat(self, messages: list[Message], tools: list[dict[str, Any]]) -> ChatTurn:
+        """One step of a tool-calling conversation (OpenAI-style message format).
+
+        `tools` are {"type": "function", "function": {name, description,
+        parameters}} entries. Tool results are sent back as messages with
+        role "tool" and the matching tool_call_id.
         """
         ...
