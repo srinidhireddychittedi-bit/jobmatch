@@ -6,7 +6,7 @@ personalised recommendations with explanations, and offers a career-assistant
 agent that uses tools and remembers your preferences. Every quality claim is
 backed by an evaluation run saved in `evals/results/`.
 
-> Status: **Phase 6 (auth, streaming API and web UI)**. Features from Phase 7 on are planned, not built yet.
+> Status: **Phase 7 (evaluation)**. Features from Phase 8 on are planned, not built yet.
 
 ## Skills shown
 
@@ -24,7 +24,7 @@ How each part of the project maps to the target job description.
 | LLM structured outputs | Resume (PDF/DOCX) → validated `CandidateProfile`, reviewed by the user before saving; LLM-phrased explanations checked against the facts | 4 | done |
 | LLM agents with tools and memory | Career-assistant agent: hand-written tool-calling loop over 9 tools, Pydantic-validated arguments, per-turn tool budget, deterministic prompt-injection gate on write tools, long-term memory with embeddings, rolling conversation summary, full stored trace ([docs/agent.md](docs/agent.md)) | 5 | done |
 | APIs, end-to-end product | REST API with Argon2 + JWT auth ([docs/auth.md](docs/auth.md)), server-sent-event chat stream, Next.js UI with job cards and a visible tool trace ([docs/web.md](docs/web.md)) | 6 | done |
-| Evaluating and improving LLM output quality | Eval suites for search, recs, extraction and the agent | 7 | planned |
+| Evaluating and improving LLM output quality | Four eval suites (search, recommendations, extraction, agent) with saved runs; found and fixed two bugs ([docs/evals.md](docs/evals.md)) | 7 | done |
 | Docker and cloud deploys, reliability | Docker image, cloud deploy, metrics, retries, fallbacks | 8 | planned |
 | A live side project used by real people | Public deployment | 8 | planned |
 
@@ -45,7 +45,16 @@ extraction backfill at `2ed10d4`):
 | LLM cost of the first sync | $0.0405 for 64 extractions | first sync |
 | Output tokens per extraction | ~646 per attempt → 239 after setting `reasoning_effort=low` | after backfill |
 
-Search relevance (recall@10, MRR, NDCG@10 per mode), recommendation quality (NDCG@10, baseline vs personalised), agent and latency results: not measured yet.
+**Evals** (2026-12-06; labels written by an AI assistant, small samples; read the limits in [docs/evals.md](docs/evals.md) first):
+
+| Metric | Value | Source |
+|---|---|---|
+| Search NDCG@10: full-text / vector / hybrid | 0.584 / 0.767 / 0.766 (hybrid vs vector: no measurable difference) | [search eval](evals/results/search_20261206_083954_5350401.md) |
+| Recommendations NDCG@10: vector only / recommender cold start / personalised | 0.692 / 0.592 / 0.624 (8 profiles; recommender does not beat plain similarity) | [recs eval](evals/results/recommendations_20261206_084300_bbabfb2.md) |
+| Extraction: skill precision / recall (vocabulary skills only) | 0.94 / 0.94 on 17 gold skills | [extraction eval](evals/results/extraction_20261206_084847_54c76dd-dirty.md) |
+| Agent scenarios passed | 10 of 11 | [agent eval](evals/results/agent_20261206_085801_17b5321.md) |
+
+Latency of the deployed system and production metrics: not measured yet.
 
 ## Run locally
 

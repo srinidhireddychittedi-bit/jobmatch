@@ -1,0 +1,713 @@
+{
+  "suite": "extraction",
+  "generated_at": "2026-12-06T08:48:47+00:00",
+  "commit": "54c76dd-dirty",
+  "model": "openai/gpt-oss-20b",
+  "prompt_version": "extract-v1",
+  "n_gold": 30,
+  "n_scored": 30,
+  "failures": [],
+  "fields": {
+    "seniority": {
+      "accuracy": 0.72,
+      "n_scored": 25,
+      "correct_when_stated": "3/4",
+      "invented_when_unstated": "6/21"
+    },
+    "remote_type": {
+      "accuracy": 0.5217391304347826,
+      "n_scored": 23,
+      "correct_when_stated": "9/10",
+      "invented_when_unstated": "10/13"
+    },
+    "employment_type": {
+      "accuracy": 0.6538461538461539,
+      "n_scored": 26,
+      "correct_when_stated": "5/8",
+      "invented_when_unstated": "6/18"
+    },
+    "salary_min": {
+      "accuracy": 0.9285714285714286,
+      "n_scored": 28,
+      "correct_when_stated": "6/6",
+      "invented_when_unstated": "2/22"
+    },
+    "salary_max": {
+      "accuracy": 1.0,
+      "n_scored": 28,
+      "correct_when_stated": "8/8",
+      "invented_when_unstated": "0/20"
+    },
+    "salary_currency": {
+      "accuracy": 1.0,
+      "n_scored": 30,
+      "correct_when_stated": "10/10",
+      "invented_when_unstated": "0/20"
+    }
+  },
+  "skills": {
+    "precision": 0.9411764705882353,
+    "recall": 0.9411764705882353,
+    "f1": 0.9411764705882353,
+    "tp": 16,
+    "fp": 1,
+    "fn": 1,
+    "predicted_names_not_in_vocabulary": 132
+  },
+  "tokens": {
+    "input": 37098,
+    "output": 5905,
+    "output_per_posting": 196.8
+  },
+  "cost_usd": 0.00843,
+  "median_latency_s": 7.6,
+  "postings": [
+    {
+      "key": "arbeitnow:remote-senior-sales-development-representative-netherlands-123964",
+      "latency_s": 1.0,
+      "attempts": 1,
+      "output_tokens": 163,
+      "skills_tp": 2,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 10,
+      "wrong": {},
+      "seniority": true,
+      "remote_type": true,
+      "employment_type": true,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:customer-support-engineer-uk-phaselaw-london-406015",
+      "latency_s": 0.63,
+      "attempts": 1,
+      "output_tokens": 162,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 3,
+      "wrong": {
+        "remote_type": {
+          "gold": null,
+          "model": "onsite"
+        }
+      },
+      "seniority": true,
+      "remote_type": false,
+      "employment_type": true,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:kfz-mechatroniker-wohnmobiltechniker-vollzeit-unbefristet-in-koln-dusseldorf-dormagen-155938",
+      "latency_s": 0.86,
+      "attempts": 1,
+      "output_tokens": 201,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 2,
+      "wrong": {
+        "remote_type": {
+          "gold": null,
+          "model": "onsite"
+        },
+        "salary_min": {
+          "gold": null,
+          "model": 45000
+        }
+      },
+      "seniority": true,
+      "remote_type": false,
+      "employment_type": true,
+      "salary_min": false,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:ingenieur-avant-vente-cvc-h-f-paris-129090",
+      "latency_s": 0.52,
+      "attempts": 1,
+      "output_tokens": 180,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 4,
+      "wrong": {
+        "employment_type": {
+          "gold": null,
+          "model": "full_time"
+        }
+      },
+      "seniority": true,
+      "remote_type": true,
+      "employment_type": false,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:customer-success-manager-walldorf-96726",
+      "latency_s": 0.81,
+      "attempts": 1,
+      "output_tokens": 183,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 0,
+      "wrong": {
+        "employment_type": {
+          "gold": "part_time",
+          "model": "contract"
+        }
+      },
+      "seniority": true,
+      "remote_type": true,
+      "employment_type": false,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:business-development-marketing-coordinator-munich-368355",
+      "latency_s": 2.05,
+      "attempts": 1,
+      "output_tokens": 223,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 0,
+      "wrong": {
+        "employment_type": {
+          "gold": null,
+          "model": "full_time"
+        }
+      },
+      "seniority": true,
+      "remote_type": null,
+      "employment_type": false,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "jobicy:167562",
+      "latency_s": 7.17,
+      "attempts": 1,
+      "output_tokens": 341,
+      "skills_tp": 1,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 0,
+      "wrong": {
+        "remote_type": {
+          "gold": "remote",
+          "model": "hybrid"
+        }
+      },
+      "seniority": null,
+      "remote_type": false,
+      "employment_type": true,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:head-of-affiliation-influence-marketing-paris-358423",
+      "latency_s": 14.06,
+      "attempts": 1,
+      "output_tokens": 229,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 9,
+      "wrong": {
+        "seniority": {
+          "gold": "lead",
+          "model": "senior"
+        },
+        "employment_type": {
+          "gold": null,
+          "model": "full_time"
+        }
+      },
+      "seniority": false,
+      "remote_type": true,
+      "employment_type": false,
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:business-development-marketing-coordinator-frankfurt-am-main-179698",
+      "latency_s": 8.86,
+      "attempts": 1,
+      "output_tokens": 220,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 5,
+      "wrong": {
+        "employment_type": {
+          "gold": null,
+          "model": "full_time"
+        }
+      },
+      "seniority": true,
+      "remote_type": null,
+      "employment_type": false,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:kfz-mechatroniker-wohnmobiltechniker-vollzeit-unbefristet-in-berlin-berlin-128341",
+      "latency_s": 12.11,
+      "attempts": 1,
+      "output_tokens": 202,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 6,
+      "wrong": {
+        "remote_type": {
+          "gold": null,
+          "model": "onsite"
+        },
+        "salary_min": {
+          "gold": null,
+          "model": 45000
+        }
+      },
+      "seniority": true,
+      "remote_type": false,
+      "employment_type": true,
+      "salary_min": false,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:betriebswirtschaftliche-begleitung-20-30-std-wtl-oldenburg-in-holstein-45100",
+      "latency_s": 11.93,
+      "attempts": 1,
+      "output_tokens": 123,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 7,
+      "wrong": {
+        "employment_type": {
+          "gold": "part_time",
+          "model": "full_time"
+        }
+      },
+      "seniority": true,
+      "remote_type": true,
+      "employment_type": false,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:softwarearchitekt-embedded-systems-dresden-334904",
+      "latency_s": 9.86,
+      "attempts": 1,
+      "output_tokens": 187,
+      "skills_tp": 3,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 0,
+      "wrong": {
+        "seniority": {
+          "gold": null,
+          "model": "senior"
+        }
+      },
+      "seniority": false,
+      "remote_type": true,
+      "employment_type": true,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:senior-it-systemadministrator-holzkirchen-229321",
+      "latency_s": 9.96,
+      "attempts": 1,
+      "output_tokens": 177,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 4,
+      "wrong": {},
+      "seniority": null,
+      "remote_type": true,
+      "employment_type": true,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:mitarbeiter-valuation-pe-fonds-zurich-282117",
+      "latency_s": 6.91,
+      "attempts": 1,
+      "output_tokens": 154,
+      "skills_tp": 1,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 1,
+      "wrong": {},
+      "seniority": true,
+      "remote_type": true,
+      "employment_type": true,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:content-manager-munich-379704",
+      "latency_s": 6.95,
+      "attempts": 1,
+      "output_tokens": 172,
+      "skills_tp": 0,
+      "skills_fp": 1,
+      "skills_fn": 0,
+      "skills_unmatched": 6,
+      "wrong": {
+        "seniority": {
+          "gold": null,
+          "model": "senior"
+        },
+        "remote_type": {
+          "gold": null,
+          "model": "onsite"
+        }
+      },
+      "seniority": false,
+      "remote_type": false,
+      "employment_type": true,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:softwareentwickler-automatisierungstechnik-sps-munich-103924",
+      "latency_s": 5.77,
+      "attempts": 1,
+      "output_tokens": 169,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 4,
+      "wrong": {
+        "remote_type": {
+          "gold": null,
+          "model": "onsite"
+        },
+        "employment_type": {
+          "gold": null,
+          "model": "full_time"
+        }
+      },
+      "seniority": true,
+      "remote_type": false,
+      "employment_type": false,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:senior-expert-it-lead-architekt-data-management-refnr-48481-zurich-446824",
+      "latency_s": 8.12,
+      "attempts": 1,
+      "output_tokens": 238,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 3,
+      "wrong": {},
+      "seniority": null,
+      "remote_type": true,
+      "employment_type": null,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:senior-test-automation-engineer-playwright-zurich-441999",
+      "latency_s": 9.83,
+      "attempts": 1,
+      "output_tokens": 131,
+      "skills_tp": 6,
+      "skills_fp": 0,
+      "skills_fn": 1,
+      "skills_unmatched": 2,
+      "wrong": {
+        "remote_type": {
+          "gold": null,
+          "model": "onsite"
+        }
+      },
+      "seniority": true,
+      "remote_type": false,
+      "employment_type": true,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:technischer-vertriebsmitarbeiter-aussendienst-munich-216228",
+      "latency_s": 6.04,
+      "attempts": 1,
+      "output_tokens": 145,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 0,
+      "wrong": {
+        "seniority": {
+          "gold": null,
+          "model": "mid"
+        },
+        "employment_type": {
+          "gold": null,
+          "model": "full_time"
+        }
+      },
+      "seniority": false,
+      "remote_type": null,
+      "employment_type": false,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:sap-s-4hana-solution-architect-logistics-zurich-148109",
+      "latency_s": 9.97,
+      "attempts": 1,
+      "output_tokens": 193,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 15,
+      "wrong": {
+        "seniority": {
+          "gold": null,
+          "model": "senior"
+        },
+        "remote_type": {
+          "gold": null,
+          "model": "onsite"
+        }
+      },
+      "seniority": false,
+      "remote_type": false,
+      "employment_type": true,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:online-marketing-manager-munich-66884",
+      "latency_s": 6.08,
+      "attempts": 1,
+      "output_tokens": 165,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 10,
+      "wrong": {
+        "remote_type": {
+          "gold": null,
+          "model": "onsite"
+        }
+      },
+      "seniority": true,
+      "remote_type": false,
+      "employment_type": true,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:werkstudent-ki-entwicklung-mit-ubernahmeperspektive-oberhaching-326065",
+      "latency_s": 10.08,
+      "attempts": 1,
+      "output_tokens": 301,
+      "skills_tp": 3,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 1,
+      "wrong": {},
+      "seniority": null,
+      "remote_type": null,
+      "employment_type": null,
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:project-engineer-primary-technology-zurich-287810",
+      "latency_s": 8.75,
+      "attempts": 1,
+      "output_tokens": 132,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 0,
+      "wrong": {
+        "employment_type": {
+          "gold": "full_time",
+          "model": "contract"
+        }
+      },
+      "seniority": true,
+      "remote_type": null,
+      "employment_type": false,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:burokaufmann-munich-303862",
+      "latency_s": 5.8,
+      "attempts": 1,
+      "output_tokens": 179,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 1,
+      "wrong": {},
+      "seniority": true,
+      "remote_type": true,
+      "employment_type": true,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "jobicy:167415",
+      "latency_s": 8.03,
+      "attempts": 1,
+      "output_tokens": 232,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 11,
+      "wrong": {
+        "seniority": {
+          "gold": null,
+          "model": "junior"
+        },
+        "remote_type": {
+          "gold": null,
+          "model": "onsite"
+        }
+      },
+      "seniority": false,
+      "remote_type": false,
+      "employment_type": true,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:werkstudent-talent-acquisition-berlin-175191",
+      "latency_s": 15.18,
+      "attempts": 1,
+      "output_tokens": 278,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 1,
+      "wrong": {
+        "remote_type": {
+          "gold": null,
+          "model": "onsite"
+        }
+      },
+      "seniority": null,
+      "remote_type": false,
+      "employment_type": null,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:technischer-redakteur-ersatzteildokumentation-munich-87601",
+      "latency_s": 5.93,
+      "attempts": 1,
+      "output_tokens": 207,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 0,
+      "wrong": {},
+      "seniority": true,
+      "remote_type": true,
+      "employment_type": true,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:iot-embedded-systems-engineer-bern-33129",
+      "latency_s": 11.0,
+      "attempts": 1,
+      "output_tokens": 220,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 14,
+      "wrong": {},
+      "seniority": true,
+      "remote_type": true,
+      "employment_type": true,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:projektleiter-gebaudetechnik-sanitar-heizung-fr-wohlen-68649",
+      "latency_s": 6.96,
+      "attempts": 1,
+      "output_tokens": 221,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 10,
+      "wrong": {
+        "seniority": {
+          "gold": null,
+          "model": "senior"
+        }
+      },
+      "seniority": false,
+      "remote_type": null,
+      "employment_type": null,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    },
+    {
+      "key": "arbeitnow:praktikum-administration-markom-100-ab-januar-2027-winterthur-391453",
+      "latency_s": 8.22,
+      "attempts": 1,
+      "output_tokens": 177,
+      "skills_tp": 0,
+      "skills_fp": 0,
+      "skills_fn": 0,
+      "skills_unmatched": 3,
+      "wrong": {},
+      "seniority": true,
+      "remote_type": null,
+      "employment_type": true,
+      "salary_min": true,
+      "salary_max": true,
+      "salary_currency": true
+    }
+  ]
+}
