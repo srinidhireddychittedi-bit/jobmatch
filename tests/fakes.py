@@ -16,7 +16,7 @@ import httpx
 
 from jobmatch.ingest.connectors.base import Connector, FetchResult, RawJob
 from jobmatch.ingest.http import SourceFetchError
-from jobmatch.llm.base import LLMError, LLMResponse, Message, Usage
+from jobmatch.llm.base import ChatTurn, LLMError, LLMResponse, Message, ToolCall, Usage
 
 
 class FakeLLM:
@@ -49,6 +49,49 @@ class FakeLLM:
             raise item
         content = item if isinstance(item, str) else json.dumps(item)
         return LLMResponse(content=content, usage=Usage(100, 20), model=self.model)
+
+
+def call(name: str, arguments: Any = None, call_id: str | None = None) -> ToolCall:
+    """A scripted tool call. `arguments` may be a dict, or a raw string (to send bad JSON)."""
+    raw = arguments if isinstance(arguments, str) else json.dumps(arguments or {})
+    return ToolCall(id=call_id or f"call-{name}", name=name, arguments=raw)
+
+
+class FakeChatLLM(FakeLLM):
+    """FakeLLM plus `chat`: replies from `turns`, in order.
+
+    A turn is a list of ToolCalls (the model calls tools), a str (a plain
+    text reply), or an Exception (raised). When `turns` runs out, the model
+    calls `respond` with `fallback`. `complete` (summaries, cover letters)
+    still uses the FakeLLM script. Every `chat` call's messages and tool
+    names are recorded, so tests can check what the model was shown.
+    """
+
+    def __init__(
+        self,
+        turns: Sequence[list[ToolCall] | str | Exception] = (),
+        script: Sequence[str | dict[str, Any] | Exception] = (),
+        fallback: str = "Done.",
+    ):
+        super().__init__(script, default=None)
+        self.turns = list(turns)
+        self.fallback = fallback
+        self.chat_calls: list[list[Message]] = []
+        self.tools_offered: list[list[str]] = []
+
+    def chat(self, messages: list[Message], tools: list[dict[str, Any]]) -> ChatTurn:
+        self.chat_calls.append([dict(m) for m in messages])
+        self.tools_offered.append([t["function"]["name"] for t in tools])
+        item = (
+            self.turns.pop(0)
+            if self.turns
+            else [call("respond", {"message": self.fallback, "job_ids": []})]
+        )
+        if isinstance(item, Exception):
+            raise item
+        if isinstance(item, str):
+            return ChatTurn(content=item, tool_calls=[], usage=Usage(50, 10), model=self.model)
+        return ChatTurn(content="", tool_calls=item, usage=Usage(50, 10), model=self.model)
 
 
 def extraction_json(**overrides: Any) -> dict[str, Any]:
