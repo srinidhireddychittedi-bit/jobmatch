@@ -21,6 +21,7 @@ from jobmatch import __version__
 from jobmatch.api.agent import router as agent_router
 from jobmatch.api.auth import router as auth_router
 from jobmatch.api.deps import DbSession
+from jobmatch.api.jobs import router as jobs_router
 from jobmatch.api.middleware import request_id_middleware
 from jobmatch.api.search import router as search_router
 from jobmatch.api.users import router as users_router
@@ -66,6 +67,7 @@ def create_app() -> FastAPI:
     )
     app.include_router(auth_router)
     app.include_router(search_router)
+    app.include_router(jobs_router)
     app.include_router(users_router)
     app.include_router(agent_router)
 

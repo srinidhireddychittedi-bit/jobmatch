@@ -16,6 +16,7 @@ from pydantic import BaseModel
 
 from jobmatch.api.auth import CurrentUserId
 from jobmatch.api.deps import DbSession, EmbedderDep, LLMDep
+from jobmatch.api.jobs import JobCard, load_cards
 from jobmatch.db.models import Interaction, Job
 from jobmatch.profile.parsing import CandidateProfile, parse_resume
 from jobmatch.profile.resume_text import MAX_FILE_BYTES, ResumeError, extract_text
@@ -25,6 +26,7 @@ from jobmatch.ranking.recommend import (
     ProfileMissingError,
     RecommendationsResponse,
     explain_job,
+    latest_interactions,
     recommend,
 )
 
@@ -117,6 +119,12 @@ def add_interaction(user_id: CurrentUserId, body: InteractionIn, db: DbSession) 
     db.add(interaction)
     db.commit()
     return InteractionOut(id=interaction.id)
+
+
+@router.get("/saved", response_model=list[JobCard])
+def get_saved(user_id: CurrentUserId, db: DbSession) -> list[JobCard]:
+    """Jobs the user saved or applied to, newest first (a later dismiss removes a job)."""
+    return load_cards(db, list(reversed(latest_interactions(db, user_id).positive)))
 
 
 @router.get("/recommendations", response_model=RecommendationsResponse)

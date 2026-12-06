@@ -267,3 +267,21 @@ def test_bad_resume_file_gets_a_readable_422(client: TestClient, db: Session) ->
     response = client.post("/me/resume", files=files)
     assert response.status_code == 422
     assert "PDF or a DOCX" in response.json()["detail"]
+
+
+def test_saved_list_and_job_cards(client: TestClient, db: Session, world: dict[str, Any]) -> None:
+    user = sign_in(client, make_user(db))
+    first, second = world["jobs"]["best"], world["jobs"]["acme2"]
+    for job, kind in [(first, "save"), (second, "save"), (first, "dismiss")]:
+        interact(db, user, job, kind)
+
+    # Dismissing a saved job removes it from the list.
+    saved = client.get("/me/saved").json()
+    assert [card["id"] for card in saved] == [second.id]
+    assert saved[0]["attribution"] == "Jobs via Source" and saved[0]["status"] == "active"
+
+    # Cards by id: public, in the requested order, unknown ids skipped.
+    client.headers.pop("Authorization")
+    cards = client.get("/jobs", params={"ids": [second.id, 999999, first.id]}).json()
+    assert [card["id"] for card in cards] == [second.id, first.id]
+    assert client.get("/jobs", params={"ids": list(range(31))}).status_code == 422
