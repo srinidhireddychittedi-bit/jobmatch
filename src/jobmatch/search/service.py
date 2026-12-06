@@ -183,7 +183,9 @@ def search(
         latency_ms=latency_ms,
     )
     session.add(entry)
-    session.commit()
+    # Flush, not commit: the caller owns the transaction (the API commits;
+    # the agent runs this inside a savepoint).
+    session.flush()
 
     return SearchResponse(
         query_id=entry.id,

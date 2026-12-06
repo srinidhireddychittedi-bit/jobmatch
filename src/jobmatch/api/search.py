@@ -27,4 +27,6 @@ def search_jobs(
 
     Each result says how it was found (`scores`) and credits its source (`attribution`).
     """
-    return search(db, request, services)
+    response = search(db, request, services)
+    db.commit()  # keep the query_log row
+    return response

@@ -13,7 +13,7 @@ from datetime import datetime, timedelta
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import ColumnElement, func, or_
+from sqlalchemy import Boolean, ColumnElement, func, not_, or_
 
 from jobmatch.db.models import Job
 from jobmatch.search.locations import location_regex
@@ -39,6 +39,10 @@ class SearchFilters(BaseModel):
     # Excluding them all would hide most jobs, so by default they stay in.
     include_unknown_salary: bool = True
     posted_within_days: int | None = Field(default=None, ge=1, le=365)
+    # Jobs whose title or description mentions any of these are dropped
+    # ("fintech", "crypto"). Matched with full-text search, so "Fintech"
+    # also matches "fintechs".
+    exclude_keywords: list[str] = Field(default_factory=list, max_length=20)
 
     def merged_over(self, base: "SearchFilters") -> "SearchFilters":
         """Fields set explicitly on `self` win; everything else comes from `base`.
@@ -78,5 +82,11 @@ def filter_conditions(filters: SearchFilters, now: datetime) -> list[ColumnEleme
 
     if filters.posted_within_days is not None:
         conditions.append(Job.posted_at >= now - timedelta(days=filters.posted_within_days))
+
+    for keyword in filters.exclude_keywords:
+        # plainto_tsquery: the keyword as plain words (no operators), stemmed
+        # with the same 'english' config as jobs.search_vector.
+        query = func.plainto_tsquery("english", keyword)
+        conditions.append(not_(Job.search_vector.op("@@", return_type=Boolean)(query)))
 
     return conditions

@@ -366,6 +366,9 @@ class UserProfile(Base):
     remote_preference: Mapped[str | None] = mapped_column(Text)
     salary_floor: Mapped[int | None] = mapped_column(Integer)
     salary_currency: Mapped[str | None] = mapped_column(String(3))
+    # Words the user never wants to see ("fintech", "gambling"), set through the
+    # agent or settings. Search and recommendations drop jobs mentioning them.
+    excluded_keywords: Mapped[list[str]] = mapped_column(ARRAY(Text), server_default="{}")
     updated_at: Mapped[datetime] = updated_at_column()
 
     __table_args__ = (
@@ -424,6 +427,9 @@ class AgentSession(Base):
     title: Mapped[str | None] = mapped_column(Text)
     # Rolling summary of older messages, so the prompt stays short (Phase 5).
     summary: Mapped[str | None] = mapped_column(Text)
+    # The last agent_messages.id folded into `summary`. Messages after it are
+    # sent to the model verbatim; messages up to it only via the summary.
+    summarized_until_id: Mapped[int | None] = mapped_column(BigInteger)
     created_at: Mapped[datetime] = created_at_column()
     updated_at: Mapped[datetime] = updated_at_column()
 

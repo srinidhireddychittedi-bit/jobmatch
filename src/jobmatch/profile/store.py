@@ -123,3 +123,9 @@ def profile_text(profile: CandidateProfile) -> str:
         "Skills: " + ", ".join(skill.name for skill in profile.skills),
     ]
     return "\n".join(part for part in parts if part)
+
+
+def excluded_keywords(session: Session, user_id: int) -> list[str]:
+    """The user's "never show me" words (set via the agent's update_preferences tool)."""
+    row = session.get(UserProfile, user_id)
+    return list(row.excluded_keywords) if row is not None else []

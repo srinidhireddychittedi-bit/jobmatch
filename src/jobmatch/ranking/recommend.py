@@ -22,7 +22,7 @@ from sqlalchemy.orm import Session
 
 from jobmatch.db.models import Company, Interaction, Job, Source
 from jobmatch.llm.embeddings import Embedder
-from jobmatch.profile.store import load_profile, profile_text, user_skill_ids
+from jobmatch.profile.store import excluded_keywords, load_profile, profile_text, user_skill_ids
 from jobmatch.ranking.candidates import generate, mean_embedding
 from jobmatch.ranking.explain import Explanation, explain
 from jobmatch.ranking.features import Candidate, compute_features, semantic_fit
@@ -32,7 +32,7 @@ from jobmatch.ranking.scoring import (
     personalise,
     weighted_score,
 )
-from jobmatch.search.filters import base_conditions
+from jobmatch.search.filters import SearchFilters, filter_conditions
 
 POSITIVE = ("save", "apply")
 NEGATIVE = ("dismiss",)
@@ -139,7 +139,10 @@ def recommend(
     )
 
     # 3. Candidates: active, unique jobs the user hasn't acted on.
-    conditions = base_conditions()
+    # Hard exclusions: the user's "never show me" words, then jobs already acted on.
+    conditions = filter_conditions(
+        SearchFilters(exclude_keywords=excluded_keywords(session, user_id)), now
+    )
     if interactions.acted_on:
         conditions.append(Job.id.not_in(interactions.acted_on))
     found_by = generate(
